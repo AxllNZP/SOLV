@@ -19,20 +19,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const guide = getGuide((await params).slug);
   if (!guide) return {};
   const url = `/guias/${guide.slug}`;
+  const { title, description } = guide.en;
   return {
-    title: guide.title,
-    description: guide.description,
+    title,
+    description,
     authors: [{ name: FOUNDER_NAME, url: LINKEDIN_URL }],
     alternates: { canonical: url },
     openGraph: {
       type: "article",
-      locale: "es_ES",
+      locale: "en_US",
       siteName: SITE_NAME,
-      title: guide.title,
-      description: guide.description,
+      title,
+      description,
       url,
       publishedTime: guide.published,
       modifiedTime: guide.updated,
+      images: ["/og-image.webp"],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
       images: ["/og-image.webp"],
     },
   };
@@ -49,12 +56,12 @@ export default async function GuiaPage({ params }: Props) {
     "@graph": [
       {
         "@type": "Article",
-        headline: guide.title,
-        description: guide.description,
-        inLanguage: "es",
+        headline: guide.en.title,
+        description: guide.en.description,
+        inLanguage: "en",
         datePublished: guide.published,
         dateModified: guide.updated,
-        wordCount: wordCount(guide),
+        wordCount: wordCount(guide.en),
         mainEntityOfPage: url,
         image: `${SITE_URL}/og-image.webp`,
         author: { "@type": "Person", name: FOUNDER_NAME, url: LINKEDIN_URL, worksFor: organization },
@@ -62,7 +69,7 @@ export default async function GuiaPage({ params }: Props) {
       },
       {
         "@type": "FAQPage",
-        mainEntity: guide.faqs.map((f) => ({
+        mainEntity: guide.en.faqs.map((f) => ({
           "@type": "Question",
           name: f.q,
           acceptedAnswer: { "@type": "Answer", text: f.a },

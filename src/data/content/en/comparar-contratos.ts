@@ -50,8 +50,8 @@ const guide: GuideText = {
     { type: "p", text: "Before comparing, it pays to remove differences that carry no meaning: line breaks caused by layout, double spaces, hyphenation, curly versus straight quotes and ligatures. Without this step, a change of margins produces hundreds of false alarms and the human reviewer loses focus exactly where it matters." },
     { type: "h3", text: "The diff algorithm" },
     { type: "p", text: "Most comparison tools look for the longest common subsequence between the two versions; Myers' algorithm is the classic reference and is the one used by tools such as Git. Anything outside that subsequence is marked as removed or added. Running it inside a Web Worker keeps the tab from freezing on long documents." },
-    { type: "h2", text: "Practical example with El Comparinizador" },
-    { type: "p", text: "[El Comparinizador](https://comparinizador.solv.quest) is SOLV's tool for this job: it compares PDF, DOCX, TXT and MD documents side by side or as a unified diff, runs in your browser through Web Workers, includes local OCR with Tesseract.js for scanned PDFs and produces sanitised HTML or TXT reports. Its interface is in Spanish. The recommended workflow is this:" },
+    { type: "h2", text: "Practical example with DocuCompare" },
+    { type: "p", text: "[DocuCompare](https://comparinizador.solv.quest) is SOLV's tool for this job: it compares PDF, DOCX, TXT and MD documents side by side or as a unified diff, runs in your browser through Web Workers, includes local OCR with Tesseract.js for scanned PDFs and produces sanitised HTML or TXT reports. Its interface is available in English and Spanish. The recommended workflow is this:" },
     { type: "ol", items: [
       "Save the version you sent and the version you received with unambiguous names, for example `services_v3_sent.pdf` and `services_v4_received.pdf`.",
       "Open the tool and load the version you sent as the original. Swapping the order makes additions look like deletions.",

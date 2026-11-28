@@ -1,7 +1,7 @@
 export const SITE_NAME: string = "SOLV";
 export const SITE_URL: string = "https://solv.quest";
 export const CONTACT_EMAIL: string = "contact@solv.quest";
-export const GMAIL_COMPOSE_URL: string = `https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT_EMAIL}&su=Diagnostico%20SOLV`;
+export const GMAIL_COMPOSE_URL: string = `https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT_EMAIL}`;
 export const WEB3FORMS_URL: string = "https://api.web3forms.com/submit";
 export const WEB3FORMS_ACCESS_KEY: string = "87625477-5283-42f2-ad56-fce272d8041d";
 export const ADSENSE_CLIENT: string = "ca-pub-6708132675087655";
@@ -10,7 +10,7 @@ export const AMAZON_FBA_URL: string = "https://amazon-fba.solv.quest";
 export const FOUNDER_NAME: string = "Axell Zurita";
 export const GITHUB_URL: string = "https://github.com/AxllNZP";
 export const LINKEDIN_URL: string = "https://www.linkedin.com/in/axell-zurita-a7502b343/";
-export const FOUNDER_GMAIL_URL: string = "https://mail.google.com/mail/?view=cm&fs=1&to=axellzurita1003@gmail.com&su=Contacto%20desde%20SOLV";
+export const FOUNDER_GMAIL_URL: string = "https://mail.google.com/mail/?view=cm&fs=1&to=axellzurita1003@gmail.com";
 export const LAST_UPDATED: string = "17 de noviembre de 2026";
 
 export type Locale = "es" | "en";
@@ -77,10 +77,10 @@ const esCopy = {
       name: "El Comparinizador",
       tagline: "Compara documentos sin subirlos a ningún servidor",
       description:
-        "Compara documentos PDF, DOCX, TXT y MD en vista lado a lado o en diff unificado, ejecutándose al 100 % dentro de tu navegador mediante Web Workers. Genera informes HTML o TXT sanitizados, listos para compartir o archivar.",
+        "Compara documentos PDF, DOCX, TXT y MD en vista lado a lado o en vista unificada de diferencias, ejecutándose al 100 % dentro de tu navegador mediante Web Workers. Genera informes HTML o TXT sanitizados, listos para compartir o archivar.",
       url: COMPARINIZADOR_URL,
       tags: ["PDF", "DOCX", "Diff", "Web Workers"],
-      badge: "ES · 100% Local",
+      badge: "EN / ES · 100% Local",
     },
     {
       id: "amazon-fba",
@@ -131,11 +131,13 @@ const esCopy = {
     github: "GitHub",
     linkedin: "LinkedIn",
     email: "Correo",
+    emailSubject: "Contacto desde SOLV",
   },
   contact: {
     title: "Canal Directo",
     text: "Cuéntanos qué proceso te quita tiempo y te respondemos con un primer diagnóstico.",
     gmail: "Abrir en Gmail Web",
+    gmailSubject: "Diagnostico SOLV",
     copy: "Copiar correo",
     copied: "Copiado",
     form: {
@@ -220,13 +222,13 @@ export const COPY: Record<Locale, SiteCopy> = {
     products: [
       {
         id: "comparinizador",
-        name: "El Comparinizador",
+        name: "DocuCompare",
         tagline: "Compare documents without uploading them to any server",
         description:
-          "Compare PDF, DOCX, TXT and MD documents side by side or as a unified diff, running 100% in your browser through Web Workers. Generates sanitized HTML or TXT reports ready to share or archive. Interface in Spanish.",
+          "Compare PDF, DOCX, TXT and MD documents side by side or as a unified diff, running 100% in your browser through Web Workers. Generates sanitized HTML or TXT reports ready to share or archive.",
         url: COMPARINIZADOR_URL,
         tags: ["PDF", "DOCX", "Diff", "Web Workers"],
-        badge: "ES · 100% Local",
+        badge: "EN / ES · 100% Local",
       },
       {
         id: "amazon-fba",
@@ -264,7 +266,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       },
       {
         q: "How accurate are the FBA calculations and document comparisons?",
-        a: "The FBA calculator uses Amazon's published 2026 fee tables and shows every component of the calculation so you can verify it; it is an estimate and does not replace your official report. El Comparinizador compares extracted text deterministically, and for scanned PDFs it includes local OCR run in the browser through Tesseract.js, so your files still never leave your device.",
+        a: "The FBA calculator uses Amazon's published 2026 fee tables and shows every component of the calculation so you can verify it; it is an estimate and does not replace your official report. DocuCompare compares extracted text deterministically, and for scanned PDFs it includes local OCR run in the browser through Tesseract.js, so your files still never leave your device.",
       },
     ],
     founder: {
@@ -277,11 +279,13 @@ export const COPY: Record<Locale, SiteCopy> = {
       github: "GitHub",
       linkedin: "LinkedIn",
       email: "Email",
+      emailSubject: "Contact from SOLV",
     },
     contact: {
       title: "Direct Line",
       text: "Tell us which process is eating your time and we will reply with a first diagnosis.",
       gmail: "Open in Gmail Web",
+      gmailSubject: "SOLV diagnosis",
       copy: "Copy email",
       copied: "Copied",
       form: {
@@ -513,7 +517,7 @@ const enLegal: LegalCopy = {
         {
           type: "ul",
           items: [
-            { lead: "El Comparinizador", content: [" (", COMPARINIZADOR_LINK, "): comparison of PDF, DOCX, TXT and MD documents."] },
+            { lead: "DocuCompare", content: [" (", COMPARINIZADOR_LINK, "): comparison of PDF, DOCX, TXT and MD documents."] },
             { lead: "Amazon FBA Profit & Fee Calculator (2026)", content: [" (", AMAZON_FBA_LINK, "): calculator for FBA fees, referral commissions and estimated profit for Amazon US sellers."] },
           ],
         },

@@ -53,7 +53,7 @@ export default function Contact() {
         <div className="mt-6 flex flex-wrap justify-center gap-4">
           <CopyEmailButton email={CONTACT_EMAIL} />
           <a
-            href={GMAIL_COMPOSE_URL}
+            href={`${GMAIL_COMPOSE_URL}&su=${encodeURIComponent(t.contact.gmailSubject)}`}
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-lg border border-border px-5 py-3 text-sm font-semibold transition-colors hover:border-accent"

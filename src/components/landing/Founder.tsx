@@ -7,11 +7,12 @@ export default function Founder() {
   const { t } = useLocale();
   const f = t.founder;
   const isValid = (url: string) => Boolean(url) && !url.includes("{{");
+  const gmailHref = `${FOUNDER_GMAIL_URL}&su=${encodeURIComponent(f.emailSubject)}`;
   const links = [
     { href: GITHUB_URL, label: f.github },
     { href: LINKEDIN_URL, label: f.linkedin },
   ].filter((l) => isValid(l.href));
-  links.push({ href: FOUNDER_GMAIL_URL, label: f.email });
+  links.push({ href: gmailHref, label: f.email });
 
   return (
     <section id="fundador" className="scroll-mt-20 py-16">
@@ -32,7 +33,7 @@ export default function Founder() {
           <ul className="mt-4 flex flex-wrap justify-center gap-4 text-sm sm:justify-start">
             {links.map((l) => (
               <li key={l.label}>
-                {l.href === FOUNDER_GMAIL_URL ? (
+                {l.href === gmailHref ? (
                   <a href={l.href} className="text-accent hover:underline" target="_blank" rel="noopener noreferrer">
                     {l.label}
                   </a>

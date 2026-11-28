@@ -4,13 +4,14 @@ import { formatDate, GUIDES, readingMinutes, ROI_PATH, type GuideText } from "@/
 import { GUIDES_UI } from "@/data/ui-copy";
 import type { Locale } from "@/lib/site";
 
-const { title, metaDescription: description } = GUIDES_UI.es;
+const { title, metaDescription: description } = GUIDES_UI.en;
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/guias" },
-  openGraph: { title, description, url: "/guias", locale: "es_ES", images: ["/og-image.webp"] },
+  openGraph: { title, description, url: "/guias", locale: "en_US", images: ["/og-image.webp"] },
+  twitter: { card: "summary_large_image", title, description, images: ["/og-image.webp"] },
 };
 
 const summary = (g: GuideText, updated: string, locale: Locale) => ({

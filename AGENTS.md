@@ -7,3 +7,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Excepción del proyecto (prevalece sobre el bloque anterior)
+
+No leas `node_modules/`, tampoco `node_modules/next/dist/docs/` ni los demás archivos que cita el bloque anterior: `CLAUDE.md` lo prohíbe. Antes de escribir código que dependa de APIs de Next.js, consulta la documentación oficial en línea para la versión instalada y respeta los avisos de obsolescencia. Las reglas del proyecto, incluida la internacionalización EN/ES, están en `CLAUDE.md`.

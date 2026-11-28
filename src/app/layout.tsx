@@ -13,37 +13,37 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 const description =
-  "SOLV es un estudio digital que crea herramientas web que funcionan en tu navegador, sin almacenar tus archivos en servidores. Descubre El Comparinizador.";
+  "SOLV is a digital studio building web tools that run in your browser, without storing your files on servers. Discover DocuCompare.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} | Estudio digital y herramientas web`,
+    default: `${SITE_NAME} | Digital Studio and Web Tools`,
     template: `%s | ${SITE_NAME}`,
   },
   description,
   keywords: [
     "SOLV",
-    "estudio digital",
-    "herramientas web",
-    "El Comparinizador",
-    "desarrollo web",
-    "soluciones digitales",
+    "digital studio",
+    "web tools",
+    "DocuCompare",
+    "web development",
+    "digital solutions",
   ],
   alternates: { canonical: "/" },
   icons: { icon: "/logo-icon.webp", shortcut: "/logo-icon.webp", apple: "/logo-icon.webp" },
   openGraph: {
     type: "website",
-    locale: "es_ES",
+    locale: "en_US",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: `${SITE_NAME} | Estudio digital y herramientas web`,
+    title: `${SITE_NAME} | Digital Studio and Web Tools`,
     description,
     images: [{ url: "/og-image.webp", alt: SITE_NAME }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} | Estudio digital y herramientas web`,
+    title: `${SITE_NAME} | Digital Studio and Web Tools`,
     description,
     images: ["/og-image.webp"],
   },
@@ -74,7 +74,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${jakarta.variable} h-full scroll-smooth antialiased`}>
+    <html lang="en" className={`${jakarta.variable} h-full scroll-smooth antialiased`}>
       <head>
         <script
           async

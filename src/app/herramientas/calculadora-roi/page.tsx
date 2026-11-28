@@ -5,13 +5,14 @@ import { ROI_PATH } from "@/data/guides";
 import { ROI_COPY } from "@/data/roi-copy";
 import { SITE_URL } from "@/lib/site";
 
-const { title, description } = ROI_COPY.es;
+const { title, description } = ROI_COPY.en;
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: ROI_PATH },
-  openGraph: { title, description, url: ROI_PATH, locale: "es_ES", images: ["/og-image.webp"] },
+  openGraph: { title, description, url: ROI_PATH, locale: "en_US", images: ["/og-image.webp"] },
+  twitter: { card: "summary_large_image", title, description, images: ["/og-image.webp"] },
 };
 
 export default function CalculadoraRoiPage() {

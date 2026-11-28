@@ -2,10 +2,15 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
+const title = "Terms of Use";
+const description = `Terms for using ${SITE_URL} and ${SITE_NAME} web tools: permitted use, your files, informational estimates and limitation of liability.`;
+
 export const metadata: Metadata = {
-  title: "Términos de Uso",
-  description: `Condiciones de uso del sitio ${SITE_URL} y de las herramientas web de ${SITE_NAME}.`,
+  title,
+  description,
   alternates: { canonical: "/terminos" },
+  openGraph: { type: "website", siteName: SITE_NAME, title, description, url: "/terminos", locale: "en_US", images: ["/og-image.webp"] },
+  twitter: { card: "summary_large_image", title, description, images: ["/og-image.webp"] },
 };
 
 export default function Terminos() {

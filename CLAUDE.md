@@ -6,13 +6,21 @@ Portal corporativo oficial de **SOLV** (`https://solv.quest`), despliegue estát
 ## Stack y Restricciones
 - Next.js (App Router) con `output: 'export'` y `images: { unoptimized: true }`.
 - TypeScript estricto y Tailwind CSS.
-- Idioma: 100% español (`lang="es"`).
+- Idioma: bilingüe EN/ES (ver "Internacionalización").
 - Estética: modo oscuro grafito/azul marino profundo (`#0B0F19`) con acentos azul eléctrico (`#3B82F6`) y cian (`#06B6D4`).
 - Contacto oficial: `contact@solv.quest`.
-- Producto principal enlazado: **El Comparinizador** (`https://comparinizador.solv.quest`).
+- Producto principal enlazado: **DocuCompare** en inglés, **El Comparinizador** en español (`https://comparinizador.solv.quest`).
+- Segundo producto enlazado: **Amazon FBA Profit & Fee Calculator (2026)** (`https://amazon-fba.solv.quest`).
+- Ambos productos se presentan como herramientas bilingües (badges "EN / ES").
+
+## Internacionalización
+- Inglés (`en`) es el idioma predeterminado: el HTML estático se genera en inglés (`<html lang="en">`).
+- Español (`es`) está disponible mediante el selector. `LocaleProvider` guarda la preferencia en `localStorage` (clave `solv-locale`), la aplica en el cliente tras la carga y actualiza el atributo `lang`.
+- Ambos idiomas comparten las mismas rutas; no existen rutas `/en` ni `/es`.
+- Metadatos SEO (incluido Open Graph `en_US`) y JSON-LD de las páginas van en inglés, el idioma que Google debe indexar principalmente.
 
 ## Protocolo de Ejecución (Bajo consumo de tokens)
-1. **No leas** `node_modules/`, `.next/`, `out/` ni `package-lock.json`.
+1. **No leas** `node_modules/`, `.next/`, `out/` ni `package-lock.json`. Esto incluye `node_modules/next/dist/docs/`: prevalece sobre el bloque de `AGENTS.md`. Si necesitas documentación de Next.js, consulta la oficial en línea para la versión instalada.
 2. Lee únicamente los archivos de `src/` que vayas a modificar.
 3. Mantén componentes modulares, concisos y sin dependencias externas innecesarias.
 4. Valida cambios únicamente con `npm run lint && npm run build`.
