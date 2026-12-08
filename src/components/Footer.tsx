@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useLocale } from "@/components/LocaleProvider";
-import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
+import { AI_SECURITY_PATH, CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
 
 export default function Footer() {
   const { t } = useLocale();
   const links = [
     { href: "/", label: t.footer.home },
     { href: "/guias", label: t.footer.guides },
+    { href: AI_SECURITY_PATH, label: t.footer.aiSecurity },
     { href: "/herramientas/calculadora-roi", label: t.footer.roi },
     { href: "/privacidad", label: t.footer.privacy },
     { href: "/terminos", label: t.footer.terms },

@@ -7,6 +7,7 @@ export const WEB3FORMS_ACCESS_KEY: string = "87625477-5283-42f2-ad56-fce272d8041
 export const ADSENSE_CLIENT: string = "ca-pub-6708132675087655";
 export const COMPARINIZADOR_URL: string = "https://comparinizador.solv.quest";
 export const AMAZON_FBA_URL: string = "https://amazon-fba.solv.quest";
+export const AI_SECURITY_PATH = "/ai-security";
 export const FOUNDER_NAME: string = "Axell Zurita";
 export const GITHUB_URL: string = "https://github.com/AxllNZP";
 export const LINKEDIN_URL: string = "https://www.linkedin.com/in/axell-zurita-a7502b343/";
@@ -32,6 +33,7 @@ const esCopy = {
     methodology: "Metodología",
     contact: "Contacto",
     guides: "Guías",
+    aiSecurity: "Seguridad en IA",
     cta: "Contactar",
     switchLabel: "Cambiar idioma",
   },
@@ -162,6 +164,7 @@ const esCopy = {
     rights: "Todos los derechos reservados.",
     home: "Inicio",
     guides: "Guías",
+    aiSecurity: "Seguridad en IA",
     roi: "Calculadora de ROI",
     privacy: "Política de Privacidad",
     terms: "Términos de Uso",
@@ -180,6 +183,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       methodology: "Methodology",
       contact: "Contact",
       guides: "Guides",
+      aiSecurity: "AI Security",
       cta: "Get in touch",
       switchLabel: "Switch language",
     },
@@ -310,6 +314,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       rights: "All rights reserved.",
       home: "Home",
       guides: "Guides",
+      aiSecurity: "AI Security",
       roi: "ROI calculator",
       privacy: "Privacy Policy",
       terms: "Terms of Use",
