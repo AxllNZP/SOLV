@@ -62,10 +62,7 @@ export default function AiSecurityLanding() {
       </section>
 
       <section id="scope" className={splitClass}>
-        <div>
-          <Heading title={c.report.title} intro={c.report.intro} />
-          <p className="mt-4 max-w-prose text-sm leading-relaxed text-muted">{c.report.delivery}</p>
-        </div>
+        <Heading title={c.report.title} intro={c.report.intro} />
         <div>
           <dl className="space-y-5">
             {c.report.items.map((item) => (

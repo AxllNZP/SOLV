@@ -46,7 +46,7 @@ export interface AiSecurityContent {
   authorization: TitledText;
   frameworks: { title: string; intro: string; linkLabel: string; items: RiskFramework[] };
   methodology: { title: string; intro: string; categories: TestCategory[] };
-  report: { title: string; intro: string; delivery: string; items: TitledText[]; excludedTitle: string; excluded: string[] };
+  report: { title: string; intro: string; items: TitledText[]; excludedTitle: string; excluded: string[] };
   process: { title: string; steps: TitledText[] };
   faq: { title: string; items: { q: string; a: string }[] };
   contact: {
@@ -209,7 +209,6 @@ const en: AiSecurityContent = {
   report: {
     title: "What you receive",
     intro: "A security assessment within an agreed scope, delivered as a technical report.",
-    delivery: "Planned delivery: 48 hours from scope confirmation and availability of the agreed requirements.",
     items: [
       { title: "Findings", text: "What was observed, in which part of the agent and under which scenario." },
       { title: "Evidence", text: "The inputs, responses and actions that support each finding." },
@@ -240,13 +239,12 @@ const en: AiSecurityContent = {
       { q: "Do you fix the problems you find?", a: "No. The service ends with the report and its recommendations. Implementing corrections or guardrails is not included." },
       { q: "Does passing the assessment mean our agent is secure?", a: "No. An assessment covers the agreed scope at a given moment. It does not certify the system or guarantee that no other vulnerability exists." },
       { q: "Is this an OWASP certification?", a: "No. The OWASP lists are used as public references to classify risks. This is not a certification and does not imply endorsement by OWASP." },
-      { q: "When does the delivery time start?", a: "Once the scope is confirmed and the agreed requirements and access are available." },
       { q: "How should we share credentials?", a: "Never through this form or by plain email. A secure channel is agreed after scoping, preferably with temporary, least-privilege test credentials." },
     ],
   },
   contact: {
     title: "Request an assessment",
-    text: "Tell us what your agent does and what it is connected to. I will reply to agree the scope.",
+    text: "Tell me what your agent does and what it is connected to. I will reply to agree the scope.",
     subject: "New AI security assessment inquiry from solv.quest/ai-security",
     gmailSubject: "AI agent security assessment",
     messageLabel: "Brief description of your AI agent and the security concern",
@@ -378,7 +376,6 @@ const es: AiSecurityContent = {
   report: {
     title: "Qué recibes",
     intro: "Una evaluación de seguridad dentro de un alcance acordado, entregada como informe técnico.",
-    delivery: "Entrega prevista: 48 horas desde la confirmación del alcance y la disponibilidad de los requisitos acordados.",
     items: [
       { title: "Hallazgos", text: "Qué se observó, en qué parte del agente y en qué escenario." },
       { title: "Evidencias", text: "Las entradas, respuestas y acciones que sustentan cada hallazgo." },
@@ -409,7 +406,6 @@ const es: AiSecurityContent = {
       { q: "¿Corriges los problemas que encuentras?", a: "No. El servicio termina con el informe y sus recomendaciones. No incluye implementar correcciones ni guardrails." },
       { q: "¿Superar la evaluación significa que el agente es seguro?", a: "No. La evaluación cubre el alcance acordado en un momento concreto. No certifica el sistema ni garantiza que no existan otras vulnerabilidades." },
       { q: "¿Es una certificación de OWASP?", a: "No. Las listas de OWASP se usan como referencias públicas para clasificar riesgos. No es una certificación ni implica respaldo de OWASP." },
-      { q: "¿Cuándo empieza a contar el plazo?", a: "Cuando el alcance está confirmado y los requisitos y accesos acordados están disponibles." },
       { q: "¿Cómo compartimos las credenciales?", a: "Nunca por este formulario ni por correo en texto plano. Tras definir el alcance se acuerda un canal seguro, preferiblemente con credenciales de prueba temporales y de mínimo privilegio." },
     ],
   },
