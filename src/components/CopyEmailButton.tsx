@@ -27,7 +27,7 @@ export default function CopyEmailButton({ email }: { email: string }) {
       type="button"
       onClick={copy}
       aria-live="polite"
-      className="rounded-lg border border-border px-5 py-3 text-sm font-semibold transition-colors hover:border-accent"
+      className="btn btn-secondary"
     >
       {copied ? t.contact.copied : t.contact.copy}
     </button>

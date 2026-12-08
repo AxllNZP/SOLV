@@ -1,4 +1,5 @@
 import Contact from "@/components/landing/Contact";
+import DataFlow from "@/components/landing/DataFlow";
 import Founder from "@/components/landing/Founder";
 import Hero from "@/components/landing/Hero";
 import Methodology from "@/components/landing/Methodology";
@@ -7,12 +8,13 @@ import Solutions from "@/components/landing/Solutions";
 
 export default function Home() {
   return (
-    <main className="mx-auto max-w-6xl px-6">
+    <main>
       <Hero />
-      <Solutions />
       <Products />
-      <Methodology />
+      <DataFlow />
       <Founder />
+      <Solutions />
+      <Methodology />
       <Contact />
     </main>
   );

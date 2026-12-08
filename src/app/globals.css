@@ -1,13 +1,23 @@
 @import "tailwindcss";
 
+/*
+ * Color roles (see docs/visual-redesign-brief.md)
+ * neutrals: structure and reading · accent: actions (always with dark ink, never white)
+ * accent-2: signal (focus, active section, in-browser processing)
+ */
 :root {
   --background: #0b0f19;
-  --foreground: #e5e9f2;
-  --muted: #94a3b8;
-  --surface: #111827;
-  --border: #1f2937;
+  --foreground: #e8ebf1;
+  --muted: #a2abbb;
+  --surface: #121724;
+  --well: #080b12;
+  --border: #232a39;
+  --control: #66738a;
   --accent: #3b82f6;
+  --accent-hover: #60a5fa;
   --accent-2: #06b6d4;
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @theme inline {
@@ -15,19 +25,477 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-surface: var(--surface);
+  --color-well: var(--well);
   --color-border: var(--border);
+  --color-control: var(--control);
   --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
   --color-accent2: var(--accent-2);
-  --font-sans: var(--font-jakarta);
+  --font-sans: var(--font-archivo);
 }
 
 html {
-  scroll-behavior: smooth;
   color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-jakarta), system-ui, sans-serif;
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  caret-color: var(--accent-2);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--background);
+}
+
+/* In the base layer so component utilities can adjust the ring. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent-2);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .container-page {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 72rem;
+    padding-inline: 1.25rem;
+  }
+
+  .display {
+    font-stretch: 112%;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid transparent;
+    border-radius: 0.375rem;
+    padding: 0.625rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 650;
+    text-align: center;
+    transition:
+      transform 160ms var(--ease-out-strong),
+      translate 160ms var(--ease-out-strong),
+      box-shadow 200ms ease,
+      background-color 160ms ease,
+      border-color 160ms ease;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--background);
+  }
+
+  .btn-secondary {
+    border-color: var(--control);
+    color: var(--foreground);
+  }
+
+  @media (hover: hover) {
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--foreground);
+      background: var(--surface);
+    }
+  }
+
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  .link {
+    text-decoration-line: underline;
+    text-decoration-color: var(--control);
+    text-underline-offset: 0.25em;
+    transition:
+      text-decoration-color 160ms ease,
+      color 160ms ease;
+  }
+
+  @media (hover: hover) {
+    .link:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  /* ---- Microinteractions ---- */
+  .btn-arrow {
+    transition: translate 160ms var(--ease-out-strong);
+  }
+
+  .card {
+    transition: border-color 200ms ease;
+  }
+
+  .card:focus-within {
+    border-color: var(--control);
+  }
+
+  .card-row {
+    transition: border-color 200ms ease;
+  }
+
+  .card-row:focus-within {
+    border-color: var(--control);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover:not(:disabled) {
+      translate: 0 -1px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: 0 8px 18px -8px rgb(59 130 246 / 0.7);
+    }
+
+    .btn:hover .btn-arrow {
+      translate: 3px 0;
+    }
+
+    .card:hover,
+    .card-row:hover {
+      border-color: var(--control);
+    }
+  }
+
+  /* ---- Product demos: final state is the default; motion only when allowed ---- */
+  .diff-mark {
+    background: linear-gradient(var(--mark), var(--mark)) left / 100% 100% no-repeat;
+    border-radius: 2px;
+    padding-inline: 0.15em;
+    color: var(--foreground);
+  }
+
+  .diff-removed {
+    --mark: rgb(248 113 113 / 0.28);
+  }
+
+  .diff-added {
+    --mark: rgb(74 222 128 / 0.24);
+  }
+
+  .demo-scan {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .demo-scan::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-top: 2px solid var(--accent-2);
+  }
+
+  .demo-replay {
+    display: none;
+  }
+
+  /* ---- Wide tables and code: fade the edge while more content is off screen ---- */
+  .scroll-shell {
+    position: relative;
+  }
+
+  .scroll-shell[data-more]::after {
+    content: "";
+    position: absolute;
+    inset-block: 1px;
+    right: 1px;
+    width: 2.5rem;
+    border-radius: 0 0.5rem 0.5rem 0;
+    background: linear-gradient(to right, transparent, var(--background));
+    pointer-events: none;
+  }
+
+  /* ---- ROI calculator ---- */
+  .roi:has(.roi-results[data-inview="true"]) .roi-bar {
+    visibility: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* A changed figure lights up briefly, only after the visitor has edited something. */
+    .roi[data-touched] .value-flash {
+      animation: value-flash 600ms ease-out;
+    }
+  }
+
+  /* Keep a focused field above the sticky summary bar. */
+  @media (max-width: 63.999rem) {
+    html:has(.roi) {
+      scroll-padding-bottom: 7.5rem;
+    }
+  }
+
+  /* ---- Founder: ambient glyph columns ---- */
+  .matrix {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: flex;
+    justify-content: space-between;
+    overflow: hidden;
+    pointer-events: none;
+    color: rgb(6 182 212 / 0.16);
+    font: 0.8125rem/1.5 ui-monospace, monospace;
+    mask-image:
+      linear-gradient(to right, black, rgb(0 0 0 / 0.35) 40%, black),
+      linear-gradient(to bottom, transparent, black 25%, black 75%, transparent);
+    mask-composite: intersect;
+  }
+
+  .matrix-column {
+    white-space: pre;
+    text-align: center;
+  }
+
+  .matrix-column > span {
+    display: block;
+  }
+
+  @media (max-width: 47.999rem) {
+    .matrix-column:nth-child(even) {
+      display: none;
+    }
+  }
+
+  /* ---- Brand intro (enabled by lib/intro.ts) ---- */
+  .intro,
+  .intro-es {
+    display: none;
+  }
+
+  html[data-intro-lang="es"] .intro-es {
+    display: inline;
+  }
+
+  html[data-intro-lang="es"] .intro-en {
+    display: none;
+  }
+
+  html[data-intro="play"] .intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    background: var(--background);
+  }
+
+  .intro-logo {
+    position: relative;
+    width: min(32rem, 86vw);
+    aspect-ratio: 2;
+  }
+
+  .intro-slice {
+    position: absolute;
+    inset: 0;
+    background: url("/logo-horizontal.webp") center / contain no-repeat;
+    mix-blend-mode: lighten;
+  }
+
+  .intro-scan {
+    position: absolute;
+    inset: 0;
+  }
+
+  .intro-scan::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-top: 2px solid var(--accent-2);
+  }
+
+  .intro-skip {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 1.5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Timeline: --start waits for the intro when it played. */
+    .demo {
+      --start: 300ms;
+    }
+
+    html[data-intro] .demo {
+      --start: 1400ms;
+    }
+
+    .demo .demo-run[data-replay] {
+      --start: 60ms;
+    }
+
+    .demo .diff-mark {
+      animation: diff-mark 420ms var(--ease-out-strong) calc(var(--start) + var(--step, 0ms)) backwards;
+    }
+
+    .demo .demo-fade {
+      animation: demo-fade 300ms var(--ease-out-strong) calc(var(--start) + var(--step, 0ms)) backwards;
+    }
+
+    .demo .demo-scan {
+      animation: demo-scan-visible 1.3s linear var(--start);
+    }
+
+    .demo .demo-scan::after {
+      animation: scan-down 1.3s var(--ease-out-strong) var(--start) backwards;
+    }
+
+    .demo .ledger-row {
+      animation: ledger-row 700ms ease-out calc(var(--start) + var(--step, 0ms)) backwards;
+    }
+
+    .demo .roi-line {
+      stroke-dasharray: 1;
+      animation: roi-line 1.2s var(--ease-out-strong) var(--start) backwards;
+    }
+
+    /* Hold every demo at its first frame until it is on screen. */
+    .demo[data-inview="false"] *,
+    .demo[data-inview="false"] *::after {
+      animation-play-state: paused !important;
+    }
+
+    .demo-replay {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .matrix-column > span {
+      animation: matrix-fall linear infinite;
+      animation-play-state: paused;
+    }
+
+    .matrix[data-running] .matrix-column > span {
+      animation-play-state: running;
+    }
+
+    html[data-intro="play"] .intro {
+      animation: intro-out 300ms ease-out 1050ms forwards;
+    }
+
+    .intro-slice {
+      animation: intro-slice 600ms var(--ease-out-strong) backwards;
+    }
+
+    .intro-scan::after {
+      animation: scan-down 900ms var(--ease-in-out-strong) 150ms both;
+    }
+
+    .intro-scan {
+      animation: demo-fade 200ms ease-out 900ms reverse forwards;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn:active,
+    .btn:hover:not(:disabled),
+    .btn:hover .btn-arrow {
+      transform: none;
+      translate: none;
+    }
+
+    html[data-intro] .intro {
+      display: none;
+    }
+  }
+}
+
+@keyframes value-flash {
+  from {
+    background-color: rgb(6 182 212 / 0.28);
+  }
+}
+
+@keyframes diff-mark {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
+@keyframes demo-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes demo-scan-visible {
+  from,
+  85% {
+    opacity: 1;
+  }
+}
+
+/* The scan wrapper is as tall as its target, so translating the line by it stays on the compositor. */
+@keyframes scan-down {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes ledger-row {
+  from,
+  30% {
+    background-color: rgb(6 182 212 / 0.16);
+  }
+}
+
+@keyframes roi-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes matrix-fall {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes intro-slice {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from));
+  }
+}
+
+@keyframes intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
 }

@@ -24,6 +24,11 @@ const es = {
   related: "Sigue leyendo",
 };
 
+export const NOT_FOUND: Record<Locale, { title: string; text: string; home: string; guides: string }> = {
+  es: { title: "Página no encontrada", text: "La dirección no existe o cambió de sitio.", home: "Ir al inicio", guides: "Ver las guías" },
+  en: { title: "Page not found", text: "That address does not exist or has moved.", home: "Go to the home page", guides: "Browse the guides" },
+};
+
 export const GUIDES_UI: Record<Locale, typeof es> = {
   es,
   en: {

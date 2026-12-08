@@ -9,7 +9,7 @@ import { CONTACT_EMAIL, GMAIL_COMPOSE_URL, WEB3FORMS_ACCESS_KEY, WEB3FORMS_URL }
 type Status = "idle" | "sending" | "success" | "error";
 
 const fieldClass =
-  "w-full rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted focus:border-accent focus:outline-none";
+  "w-full rounded-md border border-control bg-well px-4 py-3 text-base font-normal text-foreground placeholder:text-muted focus:border-accent2 sm:text-sm";
 
 export default function Contact() {
   const { t } = useLocale();
@@ -45,24 +45,26 @@ export default function Contact() {
   }
 
   return (
-    <section id="contacto" className="scroll-mt-20 py-16 pb-24">
-      <div className="rounded-2xl border border-border bg-surface p-8 text-center">
-        <h2 className="text-3xl font-bold">{t.contact.title}</h2>
-        <p className="mx-auto mt-3 max-w-xl text-muted">{t.contact.text}</p>
-        <p className="mt-6 text-xl font-semibold text-accent2">{CONTACT_EMAIL}</p>
-        <div className="mt-6 flex flex-wrap justify-center gap-4">
-          <CopyEmailButton email={CONTACT_EMAIL} />
-          <a
-            href={`${GMAIL_COMPOSE_URL}&su=${encodeURIComponent(t.contact.gmailSubject)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-lg border border-border px-5 py-3 text-sm font-semibold transition-colors hover:border-accent"
-          >
-            {t.contact.gmail}
-          </a>
+    <section id="contacto" className="scroll-mt-16 border-t border-border">
+      <div className="container-page grid gap-10 py-16 lg:grid-cols-[2fr_3fr] lg:gap-16 lg:py-20">
+        <div>
+          <h2 className="display text-3xl font-bold">{t.contact.title}</h2>
+          <p className="mt-4 max-w-sm leading-relaxed text-muted">{t.contact.text}</p>
+          <p className="mt-6 break-all text-lg font-semibold">{CONTACT_EMAIL}</p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <CopyEmailButton email={CONTACT_EMAIL} />
+            <a
+              href={`${GMAIL_COMPOSE_URL}&su=${encodeURIComponent(t.contact.gmailSubject)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-secondary"
+            >
+              {t.contact.gmail}
+            </a>
+          </div>
         </div>
 
-        <form onSubmit={onSubmit} className="mx-auto mt-10 max-w-xl space-y-4 text-left">
+        <form onSubmit={onSubmit} className="max-w-xl space-y-4">
           <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
           <label className="block text-sm font-medium">
             {f.name}
@@ -79,16 +81,16 @@ export default function Contact() {
           <button
             type="submit"
             disabled={status === "sending"}
-            className="w-full rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+            className="btn btn-primary w-full"
           >
             {status === "sending" ? f.sending : f.submit}
           </button>
-          <p className="text-center text-xs text-muted [&_a]:text-accent2 [&_a]:underline">
+          <p className="text-xs leading-relaxed text-muted [&_a]:text-accent2 [&_a]:underline">
             {f.legalBefore}
             <Link href="/privacidad">{f.legalLink}</Link>
             {f.legalAfter}
           </p>
-          <p role="status" aria-live="polite" className="min-h-5 text-center text-sm">
+          <p role="status" aria-live="polite" className="min-h-5 text-sm">
             {status === "success" && <span className="text-accent2">{f.success}</span>}
             {status === "error" && <span className="text-red-400">{f.error}</span>}
           </p>

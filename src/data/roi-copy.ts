@@ -22,6 +22,12 @@ interface RoiCopy {
     roi12: string;
     roi36: string;
   };
+  groups: { today: string; errors: string; automation: string };
+  emptyValue: string;
+  minimumUsed: string;
+  maximumUsed: string;
+  noSaving: string;
+  seeResults: string;
   months: string;
   neverRecovered: string;
   notApplicable: string;
@@ -34,7 +40,7 @@ const es: RoiCopy = {
   description:
     "Estima el coste de un proceso manual, el ahorro mensual, el plazo de recuperación y el ROI de automatizarlo. Gratis, sin registro y con los cálculos en tu navegador.",
   intro: "Los valores iniciales son un ejemplo: sustitúyelos por los tuyos. Lo que escribes aquí no se envía a ningún servidor.",
-  guidesLead: "Consulta también nuestras",
+  guidesLead: "Consulta también mis",
   guidesLink: "guías técnicas",
   currency: "Moneda",
   fields: {
@@ -59,6 +65,12 @@ const es: RoiCopy = {
     roi12: "ROI a 12 meses",
     roi36: "ROI a 36 meses",
   },
+  groups: { today: "El proceso hoy", errors: "Errores", automation: "La automatización" },
+  emptyValue: "Campo vacío: se calcula como 0.",
+  minimumUsed: "No admite negativos: se calcula como 0.",
+  maximumUsed: "El máximo es 100: se calcula como 100.",
+  noSaving: "Con estos datos no hay ahorro neto mensual, así que la inversión no se recupera.",
+  seeResults: "Ver resultados",
   months: "meses",
   neverRecovered: "No se recupera",
   notApplicable: "No aplica",
@@ -101,7 +113,7 @@ ROI(n)             = (ahorro_neto_mes × n − inversión_inicial)
     ] },
     { type: "h2", text: "Límites del modelo" },
     { type: "p", text: "Es una estimación lineal: supone un volumen estable, que el ahorro empieza desde el primer mes y no descuenta el valor del dinero en el tiempo. Las horas liberadas solo se convierten en ahorro real si se dedican a trabajo de valor o evitan contratar u horas extra. Tampoco valora beneficios difíciles de medir, como trazabilidad o rapidez de respuesta. Prueba un escenario pesimista (más inversión, menos automatización) antes de decidir." },
-    { type: "p", text: "Para aterrizarlo en un caso concreto, revisa la guía para [automatizar la extracción de facturas a Excel](/guias/automatizar-extraccion-facturas-pdf-a-excel) o [escríbenos para un diagnóstico](/#contacto)." },
+    { type: "p", text: "Para aterrizarlo en un caso concreto, revisa la guía para [automatizar la extracción de facturas a Excel](/guias/automatizar-extraccion-facturas-pdf-a-excel) o [escríbeme para un diagnóstico](/#contacto)." },
   ],
 };
 
@@ -111,7 +123,7 @@ const en: RoiCopy = {
   description:
     "Estimate the cost of a manual process, the monthly savings, the payback period and the ROI of automating it. Free, no sign-up, with every calculation done in your browser.",
   intro: "The starting values are an example: replace them with your own. What you type here is not sent to any server.",
-  guidesLead: "See also our",
+  guidesLead: "See also my",
   guidesLink: "technical guides",
   currency: "Currency",
   fields: {
@@ -136,6 +148,12 @@ const en: RoiCopy = {
     roi12: "12-month ROI",
     roi36: "36-month ROI",
   },
+  groups: { today: "The process today", errors: "Errors", automation: "The automation" },
+  emptyValue: "Empty field: calculated as 0.",
+  minimumUsed: "Negative values are not accepted: calculated as 0.",
+  maximumUsed: "The maximum is 100: calculated as 100.",
+  noSaving: "With these figures there is no net monthly saving, so the investment never pays back.",
+  seeResults: "See results",
   months: "months",
   neverRecovered: "Never pays back",
   notApplicable: "Not applicable",
@@ -178,7 +196,7 @@ ROI(n)             = (net_monthly_saving × n − upfront_investment)
     ] },
     { type: "h2", text: "Limits of the model" },
     { type: "p", text: "This is a linear estimate: it assumes a stable volume and savings from the first month, and it does not discount the time value of money. Freed hours only become real savings if they go into valuable work or avoid hiring or overtime. It also ignores benefits that are hard to measure, such as traceability or response speed. Try a pessimistic scenario (more investment, less automation) before deciding." },
-    { type: "p", text: "To apply it to a concrete case, read the guide on [automating invoice extraction to Excel](/guias/automatizar-extraccion-facturas-pdf-a-excel) or [contact us for a diagnosis](/#contacto)." },
+    { type: "p", text: "To apply it to a concrete case, read the guide on [automating invoice extraction to Excel](/guias/automatizar-extraccion-facturas-pdf-a-excel) or [contact me for a diagnosis](/#contacto)." },
   ],
 };
 
