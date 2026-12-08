@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useLocale } from "@/components/LocaleProvider";
-import { LEGAL_COPY, type LegalBlock, type LegalPageKey, type LegalSegment } from "@/lib/site";
+import { useDocumentTitle } from "@/hooks/useDocumentTitle";
+import { LEGAL_COPY, SITE_NAME, type LegalBlock, type LegalPageKey, type LegalSegment } from "@/lib/site";
 
 function SegmentLink({ label, href }: { label: string; href: string }) {
   if (href.startsWith("/")) return <Link href={href}>{label}</Link>;
@@ -55,14 +56,15 @@ export default function LegalPage({ page }: { page: LegalPageKey }) {
   const { locale } = useLocale();
   const copy = LEGAL_COPY[locale];
   const doc = copy.pages[page];
+  useDocumentTitle(`${doc.title} | ${SITE_NAME}`);
 
   return (
-    <main className="mx-auto max-w-3xl px-6 py-16">
-      <h1 className="text-3xl font-extrabold tracking-tight md:text-4xl">{doc.title}</h1>
-      <p className="mt-2 text-sm text-muted">
+    <main className="container-page pb-20 pt-10 md:pt-14">
+      <h1 className="display text-[2rem] font-extrabold leading-[1.1] sm:text-4xl">{doc.title}</h1>
+      <p className="mt-3 text-sm text-muted">
         {copy.updatedLabel}: {copy.updatedDate}
       </p>
-      <div className="mt-8 space-y-4 leading-7 text-foreground/90 [&_a]:text-accent2 [&_a]:underline [&_h2]:mt-10 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-foreground [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-6">
+      <div className="mt-8 max-w-[44rem] space-y-4 border-t border-border pt-8 leading-7 text-foreground/90 [overflow-wrap:anywhere] [&_a]:text-accent2 [&_a]:underline [&_a]:underline-offset-4 [&_h2]:pt-6 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-foreground [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6 [&_ul]:marker:text-muted">
         {doc.blocks.map((block, i) => (
           <Block key={i} block={block} />
         ))}

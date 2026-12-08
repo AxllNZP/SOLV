@@ -43,3 +43,7 @@ next-env.d.ts
 # cloudflare / lockfile
 package-lock.json
 .wrangler/
+
+
+# Playwright MCP
+/.playwright-mcp/

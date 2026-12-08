@@ -15,127 +15,136 @@ export const LAST_UPDATED: string = "17 de noviembre de 2026";
 
 export type Locale = "es" | "en";
 
-export interface ProductItem {
-  id: string;
-  name: string;
-  tagline: string;
-  description: string;
-  url: string;
-  tags: string[];
-  badge: string;
-}
-
 const esCopy = {
+  intro: { skip: "Omitir" },
+  meta: { homeTitle: "SOLV | Herramientas web gratuitas" },
   nav: {
-    solutions: "Soluciones",
-    products: "Productos",
-    methodology: "Metodología",
-    contact: "Contacto",
+    primary: "Navegación principal",
+    tools: "Herramientas",
     guides: "Guías",
-    cta: "Contactar",
+    about: "Quién soy",
+    services: "Servicios",
+    contact: "Contacto",
+    menu: "Abrir menú",
+    close: "Cerrar menú",
     switchLabel: "Cambiar idioma",
   },
   hero: {
-    badge: "Ingeniería de Software · Automatización · Privacidad por Diseño",
-    titleStart: "Eliminamos tus cuellos de botella operativos con ",
-    titleHighlight: "automatización y herramientas web de alto rendimiento",
-    titleEnd: ", sin exponer tus datos sensibles.",
-    text: "SOLV resuelve cuellos de botella operativos y construye herramientas rápidas que procesan la información donde debe estar: en tu dispositivo o en el borde de la red.",
-    ctaPrimary: "Iniciar diagnóstico",
-    ctaSecondary: "Explorar herramientas",
-    pillarsLabel: "Pilares de SOLV",
-    pillars: [
-      { title: "Cero fricción operativa", text: "Procesos que corren solos, sin pasos manuales." },
-      { title: "Procesamiento 100% local / Edge", text: "Tus datos se procesan en tu navegador o en el borde." },
-      { title: "Arquitectura escalable", text: "Mínima superficie, máximo rendimiento y crecimiento." },
-    ],
+    title: "Herramientas gratuitas para tareas concretas.",
+    text: "Compara documentos, calcula márgenes de Amazon FBA y estima el retorno de una automatización. Sin crear cuenta. Las construye y mantiene un desarrollador independiente.",
   },
-  solutions: {
-    title: "Servicios de Resolución de Problemas y Automatización",
-    items: [
-      {
-        title: "Automatización de Flujos y Procesos",
-        text: "Eliminamos tareas manuales repetitivas: pipelines de documentos, extracción de datos, scripts a medida e integraciones entre las herramientas que ya usas.",
-      },
-      {
-        title: "Desarrollo Web y Micro-SaaS a Medida",
-        text: "Aplicaciones web rápidas y sin exceso de código, plataformas internas y micro-SaaS construidos para resolver un problema concreto de tu negocio.",
-      },
-      {
-        title: "Seguridad Aplicada y Privacidad por Diseño",
-        text: "Arquitecturas con procesamiento del lado del cliente, cabeceras CSP estrictas e ingeniería de defensa en profundidad desde el primer día.",
-      },
-    ],
-  },
-  productsSection: {
-    title: "Ecosistema de Productos Propios",
-    cta: "Abrir herramienta",
-  },
-  products: [
-    {
-      id: "comparinizador",
+  tools: {
+    title: "Las herramientas",
+    docu: {
       name: "El Comparinizador",
-      tagline: "Compara documentos sin subirlos a ningún servidor",
+      tagline: "Encuentra qué cambió entre dos versiones de un documento.",
       description:
-        "Compara documentos PDF, DOCX, TXT y MD en vista lado a lado o en vista unificada de diferencias, ejecutándose al 100 % dentro de tu navegador mediante Web Workers. Genera informes HTML o TXT sanitizados, listos para compartir o archivar.",
-      url: COMPARINIZADOR_URL,
-      tags: ["PDF", "DOCX", "Diff", "Web Workers"],
-      badge: "EN / ES · 100% Local",
+        "Compara PDF, DOCX, TXT y MD lado a lado o en diff unificado, con OCR para páginas escaneadas y exportación del informe en HTML o TXT.",
+      privacy:
+        "La comparación estándar se ejecuta en tu navegador. El análisis con IA es opcional y, solo con tu consentimiento, envía los fragmentos de texto seleccionados a Cloudflare Workers AI.",
+      cta: "Abrir El Comparinizador",
+      meta: "Gratis · EN / ES",
+      specimenTitle: "contrato_v1 → contrato_v2",
+      specimenNote: "Demostración ilustrativa con texto de ejemplo. No compara tus archivos.",
+      original: "Original",
+      modified: "Modificado",
+      changes: "2 cambios",
+      replay: "Repetir demostración",
+      removed: "Eliminado",
+      added: "Añadido",
+      lines: [
+        { before: "4.1 El pago vence a los ", old: "30 días", new: "45 días", after: " de la factura." },
+        { before: "4.2 Cualquiera de las partes puede resolver con ", old: "60 días", new: "30 días", after: " de aviso." },
+      ],
+      unchanged: "4.3 Las notificaciones se envían por escrito.",
     },
-    {
-      id: "amazon-fba",
+    fba: {
       name: "Amazon FBA Profit & Fee Calculator (2026)",
-      tagline: "Calcula comisiones y beneficio real de tus productos en Amazon",
+      tagline: "Cuánto queda realmente por cada unidad vendida.",
       description:
-        "Calculadora gratuita de tarifas FBA, comisiones y margen neto para vendedores de Amazon US, con las tarifas vigentes de 2026. Estima costes, beneficio por unidad y ROI sin crear una cuenta.",
-      url: AMAZON_FBA_URL,
-      tags: ["Amazon FBA", "Comisiones", "Margen", "ROI"],
-      badge: "EN / ES · Amazon US",
+        "Estima comisiones, tarifas FBA, margen neto y ROI para vendedores de Amazon US con las tarifas de 2026. Es una estimación: no sustituye los informes oficiales de Amazon.",
+      cta: "Abrir calculadora FBA",
+      meta: "Gratis · EN / ES · Amazon US",
+      ledgerLabel: "Cómo se llega al beneficio",
+      ledger: ["Precio de venta", "Comisión por referencia", "Tarifas FBA", "Costes de tu producto"],
+      result: "Beneficio por unidad",
     },
-  ] as ProductItem[],
-  methodology: {
-    title: "Cómo Trabajamos",
-    faqTitle: "Preguntas frecuentes",
-    steps: [
-      { title: "Diagnóstico del cuello de botella", text: "Medimos dónde se pierde el tiempo y qué tareas conviene automatizar primero." },
-      { title: "Arquitectura mínima viable", text: "Diseñamos la solución más simple que resuelve el problema, sin sobreingeniería." },
-      { title: "Desarrollo e integración", text: "Construimos e integramos con tus sistemas, con entregas cortas y verificables." },
-      { title: "Despliegue en Edge y soporte", text: "Publicamos en infraestructura Edge global y damos soporte continuo." },
-    ],
+    roi: {
+      name: "Calculadora de ROI de automatización",
+      text: "Estima si automatizar una tarea repetitiva compensa lo que cuesta.",
+      cta: "Calcular ROI",
+      chartLabel: "Esquema: el ahorro acumulado crece hasta cubrir el coste inicial.",
+      setup: "Coste inicial",
+      payback: "Recuperación",
+    },
   },
-  faq: [
-    {
-      q: "¿Cuánto tarda una automatización a medida?",
-      a: "Depende del alcance. Un script o integración puntual puede estar listo en pocos días; una plataforma interna o micro-SaaS suele requerir entre 3 y 8 semanas. Tras el diagnóstico inicial te entregamos un plazo concreto y entregas parciales para que veas avances desde la primera semana.",
-    },
-    {
-      q: "¿Mis datos se envían a algún servidor?",
-      a: "No cuando es evitable. Diseñamos para minimizar datos: el procesamiento ocurre en tu navegador y los archivos que abres nunca llegan a un servidor. Aplicamos cabeceras CSP estrictas y no vendemos ni compartimos información con terceros.",
-    },
-    {
-      q: "¿Por qué las herramientas web de SOLV son gratuitas?",
-      a: "Son aplicaciones estáticas desplegadas en infraestructura Edge de muy bajo coste, y se sostienen con publicidad no intrusiva. No necesitas cuenta ni tarjeta, y el servicio de desarrollo a medida es lo que financia nuevas herramientas.",
-    },
-    {
-      q: "¿Qué tan precisos son los cálculos de FBA y la comparación de documentos?",
-      a: "La calculadora FBA usa las tablas de tarifas publicadas por Amazon para 2026 y muestra cada componente del cálculo para que puedas verificarlo; es una estimación y no sustituye tu informe oficial. El Comparinizador compara el texto extraído de forma determinista, y para PDFs escaneados incluye OCR local ejecutado en el navegador mediante Tesseract.js, por lo que tus archivos siguen sin salir de tu dispositivo.",
-    },
-  ],
+  dataFlow: {
+    title: "A dónde van tus datos",
+    intro: "No todo se queda en tu dispositivo. Esto es lo que se procesa en el navegador y lo que sale de él.",
+    localLabel: "En tu navegador",
+    externalLabel: "Sale de tu navegador",
+    rows: [
+      { what: "El Comparinizador, comparación estándar", detail: "Lectura de archivos, OCR y comparación.", local: true },
+      { what: "El Comparinizador, análisis con IA (opcional)", detail: "Los fragmentos de texto seleccionados van a Cloudflare Workers AI, solo si lo aceptas.", local: false },
+      { what: "Calculadoras FBA y ROI", detail: "Las cifras que introduces se calculan en tu dispositivo.", local: true },
+      { what: "Formulario de contacto", detail: "Nombre, correo y mensaje se envían mediante Web3Forms.", local: false },
+      { what: "Alojamiento y anuncios", detail: "El sitio se sirve desde Cloudflare y carga Google AdSense, que puede usar cookies.", local: false },
+    ],
+    policy: "Leer la política de privacidad",
+  },
   founder: {
-    title: "Quién lidera SOLV",
+    title: "Soy Axell Zurita. Construyo y mantengo estas herramientas.",
     name: FOUNDER_NAME,
-    role: "Fundador de SOLV · Estudiante de Ingeniería de Sistemas (UTP) · Enfoque en Ciberseguridad & AI Security",
+    role: "Desarrollador independiente · Fundador de SOLV",
     bio: [
-      "Futuro Ingeniero de Sistemas por la UTP, especializado en automatización de procesos operativos, ciberseguridad e ingeniería en seguridad de inteligencia artificial (AI Security). Construyo software ágil y herramientas web con privacidad por diseño, donde tus datos se procesan localmente sin exponerse a servidores externos.",
+      "Estudio Ingeniería de Sistemas en la UTP y me centro en automatización de procesos, ciberseguridad y seguridad de la inteligencia artificial (AI Security).",
+      "SOLV es mi taller: aquí publico herramientas pequeñas que resuelven una tarea concreta y explico qué hacen con tus datos.",
     ],
     github: "GitHub",
     linkedin: "LinkedIn",
     email: "Correo",
     emailSubject: "Contacto desde SOLV",
   },
+  solutions: {
+    title: "También hago trabajo a medida",
+    intro: "Si una herramienta gratuita no basta y tienes un proceso propio que resolver, puedo ayudarte.",
+    items: [
+      { title: "Automatización de procesos", text: "Pipelines de documentos, extracción de datos, scripts e integraciones entre las herramientas que ya usas." },
+      { title: "Web y micro-SaaS", text: "Aplicaciones web ligeras y plataformas internas para un problema concreto." },
+      { title: "Seguridad y privacidad por diseño", text: "Procesamiento en el cliente cuando es viable, cabeceras CSP y defensa en profundidad." },
+    ],
+  },
+  methodology: {
+    title: "Cómo trabajo",
+    faqTitle: "Preguntas frecuentes",
+    steps: [
+      { title: "Diagnóstico", text: "Ubico dónde se pierde el tiempo y qué conviene automatizar primero." },
+      { title: "Diseño mínimo", text: "La solución más simple que resuelve el problema." },
+      { title: "Desarrollo", text: "Entregas cortas y verificables, integradas con tus sistemas." },
+      { title: "Despliegue y soporte", text: "Publicación y ajustes posteriores." },
+    ],
+  },
+  faq: [
+    {
+      q: "¿Cuánto tarda una automatización a medida?",
+      a: "Depende del alcance. Un script o integración puntual puede estar listo en pocos días; una plataforma interna o micro-SaaS suele requerir entre 3 y 8 semanas. Tras el diagnóstico inicial te doy un plazo concreto y entregas parciales.",
+    },
+    {
+      q: "¿Mis datos se envían a algún servidor?",
+      a: "Depende de la función. La comparación estándar de documentos y las calculadoras se ejecutan en tu navegador. El análisis con IA de El Comparinizador (opcional y con consentimiento) y el formulario de contacto sí envían datos, y el sitio carga anuncios de Google AdSense.",
+    },
+    {
+      q: "¿Por qué las herramientas son gratuitas?",
+      a: "Son aplicaciones estáticas de muy bajo coste de alojamiento. La publicidad ayuda a sostenerlas y no necesitas cuenta ni tarjeta.",
+    },
+    {
+      q: "¿Qué tan precisos son los cálculos de FBA y la comparación de documentos?",
+      a: "La calculadora FBA usa las tarifas publicadas por Amazon para 2026; es una estimación y no sustituye tu informe oficial. El Comparinizador compara solo texto (no imágenes ni formato). El OCR de páginas escaneadas se ejecuta en el navegador y puede equivocarse, así que verifica cifras, fechas y nombres.",
+    },
+  ],
   contact: {
-    title: "Canal Directo",
-    text: "Cuéntanos qué proceso te quita tiempo y te respondemos con un primer diagnóstico.",
+    title: "Escríbeme",
+    text: "Cuéntame qué proceso te quita tiempo, o qué falla en una de las herramientas.",
     gmail: "Abrir en Gmail Web",
     gmailSubject: "Diagnostico SOLV",
     copy: "Copiar correo",
@@ -145,21 +154,24 @@ const esCopy = {
       namePlaceholder: "Tu nombre o el de tu empresa",
       email: "Correo electrónico",
       emailPlaceholder: "tu@correo.com",
-      message: "Descripción breve del cuello de botella o proyecto",
+      message: "Tu consulta o proyecto",
       messagePlaceholder: "¿Qué proceso te quita tiempo o qué quieres construir?",
       submit: "Enviar mensaje",
       sending: "Enviando…",
-      success: "¡Mensaje enviado! Te responderemos pronto con un primer diagnóstico.",
-      error: "No pudimos enviar el mensaje. Revisa tu conexión e inténtalo de nuevo, o escríbenos por correo.",
+      success: "Mensaje enviado. Te responderé pronto.",
+      error: "No se pudo enviar el mensaje. Revisa tu conexión e inténtalo de nuevo, o escribe al correo.",
       subject: "Nuevo diagnóstico desde solv.quest",
-      legalBefore: "Al enviar este formulario aceptas nuestra ",
+      legalBefore: "Al enviar este formulario aceptas la ",
       legalLink: "Política de Privacidad",
-      legalAfter: ". Usamos tus datos únicamente para responder tu consulta.",
+      legalAfter: ". Uso tus datos únicamente para responder tu consulta.",
     },
   },
   footer: {
-    description: "Estudio digital que crea herramientas web ágiles y privadas, que se ejecutan en tu navegador.",
+    description: "Taller técnico independiente: herramientas web gratuitas e ingeniería a medida.",
     rights: "Todos los derechos reservados.",
+    toolsTitle: "Herramientas",
+    siteTitle: "Sitio",
+    legalTitle: "Legal",
     home: "Inicio",
     guides: "Guías",
     roi: "Calculadora de ROI",
@@ -174,116 +186,135 @@ export type SiteCopy = typeof esCopy;
 export const COPY: Record<Locale, SiteCopy> = {
   es: esCopy,
   en: {
+    intro: { skip: "Skip" },
+    meta: { homeTitle: "SOLV | Free Web Tools" },
     nav: {
-      solutions: "Solutions",
-      products: "Products",
-      methodology: "Methodology",
-      contact: "Contact",
+      primary: "Main navigation",
+      tools: "Tools",
       guides: "Guides",
-      cta: "Get in touch",
+      about: "About",
+      services: "Services",
+      contact: "Contact",
+      menu: "Open menu",
+      close: "Close menu",
       switchLabel: "Switch language",
     },
     hero: {
-      badge: "Software Engineering · Automation · Privacy by Design",
-      titleStart: "We remove your operational bottlenecks with ",
-      titleHighlight: "automation and high-performance web tools",
-      titleEnd: ", without exposing your sensitive data.",
-      text: "SOLV solves operational bottlenecks and builds fast tools that process information where it belongs: on your device or at the network edge.",
-      ctaPrimary: "Start a diagnosis",
-      ctaSecondary: "Explore tools",
-      pillarsLabel: "SOLV pillars",
-      pillars: [
-        { title: "Zero operational friction", text: "Processes that run on their own, with no manual steps." },
-        { title: "100% local / Edge processing", text: "Your data is processed in your browser or at the edge." },
-        { title: "Scalable architecture", text: "Minimal surface, maximum performance and room to grow." },
-      ],
+      title: "Free tools for specific jobs.",
+      text: "Compare documents, work out Amazon FBA margins and estimate what an automation pays back. No account needed. Built and maintained by an independent developer.",
     },
-    solutions: {
-      title: "Problem-Solving and Automation Services",
-      items: [
-        {
-          title: "Workflow and Process Automation",
-          text: "We eliminate repetitive manual tasks: document pipelines, data extraction, custom scripts and integrations between the tools you already use.",
-        },
-        {
-          title: "Custom Web Development and Micro-SaaS",
-          text: "Fast, lean web apps, internal platforms and micro-SaaS products built to solve one concrete problem in your business.",
-        },
-        {
-          title: "Applied Security and Privacy by Design",
-          text: "Client-side processing architectures, strict CSP headers and defense-in-depth engineering from day one.",
-        },
-      ],
-    },
-    productsSection: {
-      title: "Our Own Product Ecosystem",
-      cta: "Open tool",
-    },
-    products: [
-      {
-        id: "comparinizador",
+    tools: {
+      title: "The tools",
+      docu: {
         name: "DocuCompare",
-        tagline: "Compare documents without uploading them to any server",
+        tagline: "Find what changed between two versions of a document.",
         description:
-          "Compare PDF, DOCX, TXT and MD documents side by side or as a unified diff, running 100% in your browser through Web Workers. Generates sanitized HTML or TXT reports ready to share or archive.",
-        url: COMPARINIZADOR_URL,
-        tags: ["PDF", "DOCX", "Diff", "Web Workers"],
-        badge: "EN / ES · 100% Local",
+          "Compare PDF, DOCX, TXT and MD side by side or as a unified diff, with OCR for scanned pages and report export to HTML or TXT.",
+        privacy:
+          "The standard comparison runs in your browser. AI analysis is optional and, only with your consent, sends the selected text fragments to Cloudflare Workers AI.",
+        cta: "Open DocuCompare",
+        meta: "Free · EN / ES",
+        specimenTitle: "contract_v1 → contract_v2",
+        specimenNote: "Illustrative demo with sample text. It does not compare your files.",
+        original: "Original",
+        modified: "Modified",
+        changes: "2 changes",
+        replay: "Replay demo",
+        removed: "Removed",
+        added: "Added",
+        lines: [
+          { before: "4.1 Payment is due ", old: "30 days", new: "45 days", after: " after invoicing." },
+          { before: "4.2 Either party may terminate with ", old: "60 days'", new: "30 days'", after: " notice." },
+        ],
+        unchanged: "4.3 Notices must be sent in writing.",
       },
-      {
-        id: "amazon-fba",
+      fba: {
         name: "Amazon FBA Profit & Fee Calculator (2026)",
-        tagline: "Calculate fees and real profit for your Amazon products",
+        tagline: "What you actually keep on each unit sold.",
         description:
-          "Free calculator for FBA fees, referral commissions and net margin for Amazon US sellers, using current 2026 rates. Estimate costs, profit per unit and ROI without creating an account.",
-        url: AMAZON_FBA_URL,
-        tags: ["Amazon FBA", "Fees", "Margin", "ROI"],
-        badge: "EN / ES · Amazon US",
+          "Estimate referral fees, FBA fees, net margin and ROI for Amazon US sellers using 2026 rates. It is an estimate and does not replace Amazon's official reports.",
+        cta: "Open FBA calculator",
+        meta: "Free · EN / ES · Amazon US",
+        ledgerLabel: "How profit is worked out",
+        ledger: ["Sale price", "Referral fee", "FBA fees", "Your product costs"],
+        result: "Profit per unit",
       },
-    ],
-    methodology: {
-      title: "How We Work",
-      faqTitle: "Frequently asked questions",
-      steps: [
-        { title: "Bottleneck diagnosis", text: "We measure where time is lost and which tasks are worth automating first." },
-        { title: "Minimum viable architecture", text: "We design the simplest solution that solves the problem, with no over-engineering." },
-        { title: "Development and integration", text: "We build and integrate with your systems, delivering in short, verifiable increments." },
-        { title: "Edge deployment and support", text: "We ship on global Edge infrastructure and provide ongoing support." },
-      ],
+      roi: {
+        name: "Automation ROI calculator",
+        text: "Estimate whether automating a repetitive task pays for itself.",
+        cta: "Calculate ROI",
+        chartLabel: "Schematic: accumulated savings grow until they cover the setup cost.",
+        setup: "Setup cost",
+        payback: "Payback",
+      },
     },
-    faq: [
-      {
-        q: "How long does a custom automation take?",
-        a: "It depends on scope. A one-off script or integration can be ready in a few days; an internal platform or micro-SaaS usually takes 3 to 8 weeks. After the initial diagnosis we give you a concrete timeline and partial deliveries so you see progress from the first week.",
-      },
-      {
-        q: "Is my data sent to any server?",
-        a: "Not when it can be avoided. We design to minimize data: processing happens in your browser and the files you open never reach a server. We apply strict CSP headers and never sell or share information with third parties.",
-      },
-      {
-        q: "Why are SOLV's web tools free?",
-        a: "They are static apps deployed on very low-cost Edge infrastructure, supported by non-intrusive advertising. You need no account or card, and our custom development services fund new tools.",
-      },
-      {
-        q: "How accurate are the FBA calculations and document comparisons?",
-        a: "The FBA calculator uses Amazon's published 2026 fee tables and shows every component of the calculation so you can verify it; it is an estimate and does not replace your official report. DocuCompare compares extracted text deterministically, and for scanned PDFs it includes local OCR run in the browser through Tesseract.js, so your files still never leave your device.",
-      },
-    ],
+    dataFlow: {
+      title: "Where your data goes",
+      intro: "Not everything stays on your device. This is what is processed in the browser and what leaves it.",
+      localLabel: "In your browser",
+      externalLabel: "Leaves your browser",
+      rows: [
+        { what: "DocuCompare, standard comparison", detail: "File reading, OCR and comparison.", local: true },
+        { what: "DocuCompare, AI analysis (optional)", detail: "Selected text fragments go to Cloudflare Workers AI, only if you accept.", local: false },
+        { what: "FBA and ROI calculators", detail: "The figures you enter are calculated on your device.", local: true },
+        { what: "Contact form", detail: "Name, email and message are sent through Web3Forms.", local: false },
+        { what: "Hosting and ads", detail: "The site is served by Cloudflare and loads Google AdSense, which may use cookies.", local: false },
+      ],
+      policy: "Read the privacy policy",
+    },
     founder: {
-      title: "Who leads SOLV",
+      title: "I'm Axell Zurita. I build and maintain these tools.",
       name: FOUNDER_NAME,
-      role: "Founder at SOLV · Systems Engineering Student (UTP) · Focused on Cybersecurity & AI Security",
+      role: "Independent developer · Founder of SOLV",
       bio: [
-        "Systems Engineering student at UTP specializing in operational process automation, cybersecurity, and AI Security Engineering. I build fast web software and privacy-by-design tools where your data is processed locally without exposure to external servers.",
+        "I study Systems Engineering at UTP and focus on process automation, cybersecurity and AI Security.",
+        "SOLV is my workshop: I publish small tools that solve one specific task and explain what they do with your data.",
       ],
       github: "GitHub",
       linkedin: "LinkedIn",
       email: "Email",
       emailSubject: "Contact from SOLV",
     },
+    solutions: {
+      title: "I also take on custom work",
+      intro: "If a free tool is not enough and you have a process of your own to fix, I can help.",
+      items: [
+        { title: "Process automation", text: "Document pipelines, data extraction, scripts and integrations between the tools you already use." },
+        { title: "Web apps and micro-SaaS", text: "Lean web applications and internal platforms for one concrete problem." },
+        { title: "Security and privacy by design", text: "Client-side processing where it is viable, CSP headers and defense in depth." },
+      ],
+    },
+    methodology: {
+      title: "How I work",
+      faqTitle: "Frequently asked questions",
+      steps: [
+        { title: "Diagnosis", text: "I find where time is lost and what is worth automating first." },
+        { title: "Minimal design", text: "The simplest solution that solves the problem." },
+        { title: "Development", text: "Short, verifiable deliveries integrated with your systems." },
+        { title: "Deployment and support", text: "Release and follow-up adjustments." },
+      ],
+    },
+    faq: [
+      {
+        q: "How long does a custom automation take?",
+        a: "It depends on scope. A one-off script or integration can be ready in a few days; an internal platform or micro-SaaS usually takes 3 to 8 weeks. After the initial diagnosis I give you a concrete timeline and partial deliveries.",
+      },
+      {
+        q: "Is my data sent to any server?",
+        a: "It depends on the feature. Standard document comparison and the calculators run in your browser. DocuCompare's AI analysis (optional, with consent) and the contact form do send data, and the site loads Google AdSense ads.",
+      },
+      {
+        q: "Why are the tools free?",
+        a: "They are static apps that cost very little to host. Advertising helps support them, and you need no account or card.",
+      },
+      {
+        q: "How accurate are the FBA calculations and document comparisons?",
+        a: "The FBA calculator uses Amazon's published 2026 rates; it is an estimate and does not replace your official report. DocuCompare compares text only (not images or formatting). OCR for scanned pages runs in the browser and can make mistakes, so check figures, dates and names.",
+      },
+    ],
     contact: {
-      title: "Direct Line",
-      text: "Tell us which process is eating your time and we will reply with a first diagnosis.",
+      title: "Get in touch",
+      text: "Tell me which process is eating your time, or what is broken in one of the tools.",
       gmail: "Open in Gmail Web",
       gmailSubject: "SOLV diagnosis",
       copy: "Copy email",
@@ -293,21 +324,24 @@ export const COPY: Record<Locale, SiteCopy> = {
         namePlaceholder: "Your name or your company's",
         email: "Email address",
         emailPlaceholder: "you@email.com",
-        message: "Brief description of the bottleneck or project",
+        message: "Your question or project",
         messagePlaceholder: "Which process is eating your time, or what do you want to build?",
         submit: "Send message",
         sending: "Sending…",
-        success: "Message sent! We will reply soon with a first diagnosis.",
-        error: "We could not send your message. Check your connection and try again, or email us directly.",
+        success: "Message sent. I will reply soon.",
+        error: "The message could not be sent. Check your connection and try again, or send an email.",
         subject: "New diagnosis request from solv.quest",
-        legalBefore: "By submitting this form, you agree to our ",
+        legalBefore: "By submitting this form, you agree to the ",
         legalLink: "Privacy Policy",
-        legalAfter: ". We use your details solely to respond to your inquiry.",
+        legalAfter: ". I use your details solely to respond to your inquiry.",
       },
     },
     footer: {
-      description: "A digital studio building fast, private web tools that run in your browser.",
+      description: "An independent technical workshop: free web tools and custom engineering.",
       rights: "All rights reserved.",
+      toolsTitle: "Tools",
+      siteTitle: "Site",
+      legalTitle: "Legal",
       home: "Home",
       guides: "Guides",
       roi: "ROI calculator",
