@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const latest = guides.map((g) => g.date).sort().at(-1) ?? "2026-11-27";
   const sections = ["/guias", ROI_PATH].map((path) => ({ path, date: latest }));
 
-  const services = [{ path: AI_SECURITY_PATH, date: "2026-12-05" }];
+  const services = [{ path: AI_SECURITY_PATH, date: "2026-12-08" }];
 
   return [...pages, ...services, ...sections, ...guides].map(({ path, date }) => ({
     url: `${SITE_URL}${path === "/" ? "" : path}`,

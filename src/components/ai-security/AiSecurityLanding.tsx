@@ -1,19 +1,21 @@
 "use client";
 
 import { useState } from "react";
+import Arrow from "@/components/Arrow";
+import FaqList from "@/components/FaqList";
 import Contact from "@/components/landing/Contact";
 import { useLocale } from "@/components/LocaleProvider";
-import { AI_SECURITY_COPY, PACKAGE_PRICES, SERVICE_VALUES, type ServiceId } from "@/data/ai-security";
+import { AI_SECURITY_COPY, SERVICE_VALUES, type ServiceId } from "@/data/ai-security";
+import { useDocumentTitle } from "@/hooks/useDocumentTitle";
+import { SITE_NAME } from "@/lib/site";
 
-const sectionClass = "scroll-mt-20 border-t border-border py-16";
-const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06b6d4]";
-const primaryCta = `text-balance rounded-lg bg-[#2563eb] px-3 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#1d4ed8] sm:px-6 ${focusRing}`;
+const splitClass = "container-page grid scroll-mt-20 gap-8 pt-20 lg:grid-cols-[2fr_3fr] lg:gap-16";
 
 function Heading({ title, intro }: { title: string; intro?: string }) {
   return (
-    <div className="max-w-2xl">
-      <h2 className="text-3xl font-bold">{title}</h2>
-      {intro && <p className="mt-3 text-muted">{intro}</p>}
+    <div>
+      <h2 className="display text-2xl font-bold">{title}</h2>
+      {intro && <p className="mt-3 max-w-prose leading-relaxed text-muted">{intro}</p>}
     </div>
   );
 }
@@ -21,45 +23,74 @@ function Heading({ title, intro }: { title: string; intro?: string }) {
 export default function AiSecurityLanding() {
   const { locale } = useLocale();
   const c = AI_SECURITY_COPY[locale];
+  useDocumentTitle(`${c.meta.title} | ${SITE_NAME}`);
   const [service, setService] = useState<string>(SERVICE_VALUES.custom);
-  const serviceIds: ServiceId[] = ["express", "sprint", "custom"];
+  const serviceIds: ServiceId[] = ["assessment", "custom"];
 
   return (
-    <main id="main-content" tabIndex={-1} className="mx-auto max-w-6xl scroll-mt-24 px-3 focus:outline-none sm:px-6">
-      <section className="py-20">
+    <main id="main-content" tabIndex={-1} className="scroll-mt-20 focus:outline-none">
+      <section className="container-page pt-10 md:pt-14">
         <p className="text-sm font-semibold text-accent2">{c.hero.badge}</p>
-        <h1 className="mt-4 max-w-4xl break-words text-[2rem] font-extrabold leading-tight tracking-tight min-[375px]:text-4xl md:text-5xl">{c.hero.title}</h1>
-        <p className="mt-6 max-w-2xl text-lg text-muted">{c.hero.text}</p>
-        <p className="mt-3 max-w-2xl text-sm text-muted">{c.hero.audience}</p>
+        <div className="mt-3 grid gap-5 md:grid-cols-[3fr_2fr] md:items-end md:gap-12">
+          <h1 className="display text-[2.25rem] font-extrabold leading-[1.05] sm:text-5xl lg:text-[3.5rem]">{c.hero.title}</h1>
+          <div>
+            <p className="max-w-md leading-relaxed text-muted">{c.hero.text}</p>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">{c.hero.audience}</p>
+          </div>
+        </div>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href="#contact" className={primaryCta}>
+          <a href="#contact" onClick={() => setService(SERVICE_VALUES.assessment)} className="btn btn-primary">
             {c.hero.ctaPrimary}
+            <Arrow />
           </a>
-          <a href="#packages" className={`rounded-lg border border-[#64748b] px-6 py-3 text-center text-sm font-semibold transition-colors hover:border-accent ${focusRing}`}>
+          <a href="#scope" className="btn btn-secondary">
             {c.hero.ctaSecondary}
           </a>
         </div>
-        <ul className="mt-14 grid gap-6 md:grid-cols-3">
+        <ul className="mt-12 grid gap-6 md:grid-cols-3">
           {c.hero.points.map((p) => (
-            <li key={p.title} className="border-l-2 border-accent pl-4">
+            <li key={p.title} className="border-t border-control pt-3">
               <p className="font-semibold">{p.title}</p>
-              <p className="mt-1 text-sm text-muted">{p.text}</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted">{p.text}</p>
             </li>
           ))}
         </ul>
-        <div role="note" className="mt-12 rounded-2xl border border-accent2/40 bg-surface p-6">
-          <p className="font-semibold text-accent2">{c.authorization.title}</p>
-          <p className="mt-2 text-sm text-muted">{c.authorization.text}</p>
+        <div role="note" className="mt-10 rounded-md border border-border bg-surface p-5">
+          <p className="font-semibold">{c.authorization.title}</p>
+          <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted">{c.authorization.text}</p>
         </div>
       </section>
 
-      <section className={sectionClass}>
+      <section id="scope" className={splitClass}>
+        <div>
+          <Heading title={c.report.title} intro={c.report.intro} />
+          <p className="mt-4 max-w-prose text-sm leading-relaxed text-muted">{c.report.delivery}</p>
+        </div>
+        <div>
+          <dl className="space-y-5">
+            {c.report.items.map((item) => (
+              <div key={item.title}>
+                <dt className="font-semibold">{item.title}</dt>
+                <dd className="mt-1 max-w-prose text-sm leading-relaxed text-muted">{item.text}</dd>
+              </div>
+            ))}
+          </dl>
+          <h3 className="mt-8 border-t border-border pt-5 font-semibold">{c.report.excludedTitle}</h3>
+          <ul className="mt-3 max-w-prose list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
+            {c.report.excluded.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="container-page pt-20">
         <Heading title={c.frameworks.title} intro={c.frameworks.intro} />
-        <div className="mt-10 grid gap-10 md:grid-cols-2">
+        <div className="mt-8 grid gap-10 md:grid-cols-2">
           {c.frameworks.items.map((f) => (
             <div key={f.url}>
-              <h3 className="text-lg font-semibold">{f.name}</h3>
-              <p className="mt-2 text-sm text-muted">{f.scope}</p>
+              <h3 className="font-semibold">{f.name}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{f.scope}</p>
               <ul lang="en" className="mt-4 divide-y divide-border border-y border-border text-sm">
                 {f.risks.map((r) => (
                   <li key={r} className="py-2">
@@ -67,7 +98,7 @@ export default function AiSecurityLanding() {
                   </li>
                 ))}
               </ul>
-              <a href={f.url} target="_blank" rel="noopener noreferrer" className={`mt-3 inline-block text-sm text-accent2 hover:underline ${focusRing}`}>
+              <a href={f.url} target="_blank" rel="noopener noreferrer" className="link mt-2 inline-flex min-h-11 items-center text-sm text-accent2">
                 {c.frameworks.linkLabel}
               </a>
             </div>
@@ -75,14 +106,14 @@ export default function AiSecurityLanding() {
         </div>
       </section>
 
-      <section className={sectionClass}>
+      <section className="container-page pt-20">
         <Heading title={c.methodology.title} intro={c.methodology.intro} />
-        <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
           {c.methodology.categories.map((cat) => (
-            <div key={cat.title} className="rounded-2xl border border-border bg-surface p-6">
+            <div key={cat.title} className="border-t border-control pt-3">
               <p className="text-xs font-semibold text-accent2">{cat.refs}</p>
-              <h3 className="mt-2 font-semibold">{cat.title}</h3>
-              <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm text-muted">
+              <h3 className="mt-1 font-semibold">{cat.title}</h3>
+              <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-muted">
                 {cat.cases.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
@@ -92,71 +123,24 @@ export default function AiSecurityLanding() {
         </div>
       </section>
 
-      <section className={sectionClass}>
-        <Heading title={c.guardrails.title} intro={c.guardrails.intro} />
-        <div className="mt-10 grid gap-6 sm:grid-cols-2">
-          {c.guardrails.controls.map((g) => (
-            <div key={g.title} className="border-t-2 border-accent2 pt-4">
-              <h3 className="font-semibold">{g.title}</h3>
-              <p className="mt-2 text-sm text-muted">{g.text}</p>
-            </div>
-          ))}
-        </div>
-        <h3 className="mt-10 font-semibold">{c.guardrails.limitsTitle}</h3>
-        <ul className="mt-3 max-w-3xl list-disc space-y-2 pl-5 text-sm text-muted">
-          {c.guardrails.limits.map((l) => (
-            <li key={l}>{l}</li>
-          ))}
-        </ul>
-      </section>
-
-      <section id="packages" className={sectionClass}>
-        <Heading title={c.packages.title} intro={c.packages.intro} />
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
-          {c.packages.items.map((p) => (
-            <article key={p.id} className="flex flex-col rounded-2xl border border-border bg-surface p-5 sm:p-8">
-              <h3 className="text-xl font-bold">{p.name}</h3>
-              <p className="mt-1 text-sm text-muted">{p.summary}</p>
-              <p className="mt-6 text-4xl font-extrabold">
-                ${PACKAGE_PRICES[p.id]} <span className="text-base font-semibold text-muted">{c.packages.priceNote}</span>
-              </p>
-              <ul className="mt-6 flex-1 list-disc space-y-2 pl-5 text-sm marker:text-accent2">
-                {p.includes.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <p className="mt-6 text-sm text-muted">{p.delivery}</p>
-              <a href="#contact" onClick={() => setService(SERVICE_VALUES[p.id])} className={`mt-6 ${primaryCta}`}>
-                {p.cta}
-              </a>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className={sectionClass}>
-        <Heading title={c.process.title} />
-        <ol className="mt-10 grid gap-6 md:grid-cols-5">
+      <section className="container-page pt-20">
+        <h2 className="text-lg font-bold">{c.process.title}</h2>
+        <ol className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {c.process.steps.map((s, i) => (
-            <li key={s.title}>
-              <span className="text-2xl font-extrabold text-accent">{i + 1}</span>
-              <h3 className="mt-2 font-semibold">{s.title}</h3>
-              <p className="mt-2 text-sm text-muted">{s.text}</p>
+            <li key={s.title} className="border-t border-control pt-3">
+              <h3 className="font-semibold">
+                <span className="mr-2 tabular-nums text-muted">{i + 1}.</span>
+                {s.title}
+              </h3>
+              <p className="mt-1 text-sm leading-relaxed text-muted">{s.text}</p>
             </li>
           ))}
         </ol>
       </section>
 
-      <section className={sectionClass}>
-        <Heading title={c.faq.title} />
-        <div className="mt-8 max-w-3xl divide-y divide-border border-y border-border">
-          {c.faq.items.map((f) => (
-            <details key={f.q} className="py-4">
-              <summary className={`cursor-pointer font-semibold ${focusRing}`}>{f.q}</summary>
-              <p className="mt-3 text-sm text-muted">{f.a}</p>
-            </details>
-          ))}
-        </div>
+      <section className={`${splitClass} pb-16`}>
+        <h2 className="display text-2xl font-bold">{c.faq.title}</h2>
+        <FaqList items={c.faq.items} />
       </section>
 
       <Contact
@@ -173,10 +157,7 @@ export default function AiSecurityLanding() {
           service: {
             label: c.contact.serviceLabel,
             selectedLabel: c.contact.selectedLabel,
-            options: serviceIds.map((id) => ({
-              value: SERVICE_VALUES[id],
-              label: id === "custom" ? c.contact.customLabel : SERVICE_VALUES[id],
-            })),
+            options: serviceIds.map((id) => ({ value: SERVICE_VALUES[id], label: c.contact.services[id] })),
             value: service,
             onChange: setService,
           },
