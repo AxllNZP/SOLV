@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocale } from "@/components/LocaleProvider";
-import { SITE_NAME, type Locale } from "@/lib/site";
+import { AI_SECURITY_PATH, SITE_NAME, type Locale } from "@/lib/site";
 
 const LOCALES: Locale[] = ["es", "en"];
+const SKIP_LABEL: Record<Locale, string> = { en: "Skip to main content", es: "Saltar al contenido principal" };
 
-type NavKey = "tools" | "about" | "services" | "guides" | "contact";
+type NavKey = "tools" | "about" | "services" | "aiSecurity" | "guides" | "contact";
 
 const SECTIONS: Record<string, NavKey> = {
   productos: "tools",
@@ -72,38 +73,70 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  // Una navegación nativa a #ancla crea una entrada de historial sin el estado del router de Next,
+  // y "Atrás" dejaría en pantalla la página anterior. Se copia el estado a la entrada nueva.
+  useEffect(() => {
+    const keepRouterState = (e: MouseEvent) => {
+      if (!(e.target as Element).closest('a[href^="#"]')) return;
+      const state = window.history.state;
+      window.setTimeout(() => window.history.replaceState(state, "", window.location.href));
+    };
+    document.addEventListener("click", keepRouterState, true);
+    return () => document.removeEventListener("click", keepRouterState, true);
+  }, []);
+
+  const onAiSecurity = pathname === AI_SECURITY_PATH;
   const links: { key: NavKey; href: string }[] = [
     { key: "tools", href: "/#productos" },
     { key: "guides", href: "/guias" },
     { key: "about", href: "/#fundador" },
     { key: "services", href: "/#soluciones" },
-    { key: "contact", href: "/#contacto" },
+    { key: "aiSecurity", href: AI_SECURITY_PATH },
+    { key: "contact", href: onAiSecurity ? `${AI_SECURITY_PATH}#contact` : "/#contacto" },
   ];
 
   const current = (key: NavKey): "page" | "location" | undefined => {
     if (key === "guides" && pathname.startsWith("/guias")) return "page";
     if (key === "tools" && pathname.startsWith("/herramientas")) return "location";
+    if (key === "aiSecurity" && onAiSecurity) return "page";
     return section === key ? "location" : undefined;
+  };
+
+  // Un ancla de la página actual usa <a> nativo: next/link no vuelve a desplazar si la URL ya tiene ese hash.
+  const navLink = (l: { key: NavKey; href: string }, className: string, children: ReactNode, onClick?: () => void) => {
+    const props = { "aria-current": current(l.key), className, onClick };
+    return l.href.startsWith(`${pathname}#`) ? (
+      <a href={l.href.slice(pathname.length)} {...props}>
+        {children}
+      </a>
+    ) : (
+      <Link href={l.href} {...props}>
+        {children}
+      </Link>
+    );
   };
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background">
+      {onAiSecurity && (
+        <a href="#main-content" className="btn btn-primary sr-only focus:not-sr-only focus:!absolute focus:left-2 focus:top-2 focus:z-10 focus:!px-5 focus:!py-2.5">
+          {SKIP_LABEL[locale]}
+        </a>
+      )}
       <nav aria-label={t.nav.primary} className="container-page flex h-16 items-center gap-3">
         <Link href="/" className="mr-auto flex min-h-11 items-center gap-2 text-lg font-extrabold tracking-wide">
           <img src="/logo-icon.webp" alt="" width={32} height={32} className="h-8 w-8 shrink-0" />
           {SITE_NAME}
         </Link>
 
-        <ul className="hidden h-full items-center gap-1 md:flex">
+        <ul className="hidden h-full items-center gap-1 lg:flex">
           {links.map((l) => (
             <li key={l.key} className="h-full">
-              <Link
-                href={l.href}
-                aria-current={current(l.key)}
-                className="relative flex h-full items-center px-3 text-sm text-muted transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-accent2 after:transition-transform after:duration-200 hover:text-foreground hover:after:scale-x-100 hover:after:bg-control aria-[current]:hover:after:bg-accent2 active:text-accent2 focus-visible:outline-offset-[-4px] aria-[current]:text-foreground aria-[current]:after:scale-x-100 motion-reduce:after:transition-none"
-              >
-                {t.nav[l.key]}
-              </Link>
+              {navLink(
+                l,
+                "relative flex h-full items-center whitespace-nowrap px-3 text-sm text-muted transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-accent2 after:transition-transform after:duration-200 hover:text-foreground hover:after:scale-x-100 hover:after:bg-control aria-[current]:hover:after:bg-accent2 active:text-accent2 focus-visible:outline-offset-[-4px] aria-[current]:text-foreground aria-[current]:after:scale-x-100 motion-reduce:after:transition-none",
+                t.nav[l.key],
+              )}
             </li>
           ))}
         </ul>
@@ -132,7 +165,7 @@ export default function Navbar() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? t.nav.close : t.nav.menu}
-          className="btn btn-secondary !h-11 !w-11 shrink-0 !p-0 md:hidden"
+          className="btn btn-secondary !h-11 !w-11 shrink-0 !p-0 lg:hidden"
         >
           <svg aria-hidden="true" viewBox="0 0 20 20" className="h-5 w-5">
             <path d={open ? "M5 5l10 10M15 5L5 15" : "M3 6h14M3 10h14M3 14h14"} stroke="currentColor" strokeWidth="1.6" fill="none" />
@@ -143,20 +176,20 @@ export default function Navbar() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-border bg-surface transition-[opacity,translate] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] md:hidden starting:-translate-y-1 starting:opacity-0 motion-reduce:transition-none"
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-border bg-surface transition-[opacity,translate] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] lg:hidden starting:-translate-y-1 starting:opacity-0 motion-reduce:transition-none"
       >
         <ul className="container-page py-2">
           {links.map((l) => (
             <li key={l.key} className="border-b border-border last:border-b-0">
-              <Link
-                href={l.href}
-                aria-current={current(l.key)}
-                onClick={() => setOpenOn(null)}
-                className="flex min-h-12 items-center justify-between text-muted transition-colors active:bg-background focus-visible:outline-offset-[-2px] aria-[current]:font-semibold aria-[current]:text-foreground"
-              >
-                {t.nav[l.key]}
-                {current(l.key) && <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent2" />}
-              </Link>
+              {navLink(
+                l,
+                `flex min-h-12 items-center justify-between text-muted transition-colors active:bg-background focus-visible:outline-offset-[-2px] aria-[current]:font-semibold aria-[current]:text-foreground ${l.key === "aiSecurity" ? "pl-4 text-sm" : ""}`,
+                <>
+                  {t.nav[l.key]}
+                  {current(l.key) && <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent2" />}
+                </>,
+                () => setOpenOn(null),
+              )}
             </li>
           ))}
         </ul>

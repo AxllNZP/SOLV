@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useLocale } from "@/components/LocaleProvider";
-import { AMAZON_FBA_URL, COMPARINIZADOR_URL, CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
+import { AI_SECURITY_PATH, AMAZON_FBA_URL, COMPARINIZADOR_URL, CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
 
 const linkClass = "inline-flex min-h-9 items-center text-sm text-muted transition-[color,translate] duration-150 hover:translate-x-0.5 hover:text-foreground hover:underline underline-offset-4 active:text-accent2 motion-reduce:transition-colors motion-reduce:hover:translate-x-0";
 
@@ -16,6 +16,13 @@ export default function Footer() {
         { href: COMPARINIZADOR_URL, label: t.tools.docu.name },
         { href: AMAZON_FBA_URL, label: "Amazon FBA Calculator" },
         { href: "/herramientas/calculadora-roi", label: f.roi },
+      ],
+    },
+    {
+      title: f.servicesTitle,
+      links: [
+        { href: "/#soluciones", label: f.customWork },
+        { href: AI_SECURITY_PATH, label: f.aiSecurity },
       ],
     },
     {
@@ -37,8 +44,8 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-border bg-well">
-      <div className="container-page grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:grid-cols-[2fr_1fr_1fr_1fr]">
-        <div className="col-span-2 md:col-span-1">
+      <div className="container-page grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:grid-cols-4 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr]">
+        <div className="col-span-2 md:col-span-4 lg:col-span-1">
           <img src="/logo-horizontal.webp" alt="SOLV QUEST" width={160} height={80} loading="lazy" className="h-auto w-36 mix-blend-lighten" />
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">{f.description}</p>
           <a href={`mailto:${CONTACT_EMAIL}`} className="link mt-2 inline-flex min-h-9 items-center text-sm">
