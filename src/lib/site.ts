@@ -447,7 +447,7 @@ const esLegal: LegalCopy = {
       blocks: [
         { type: "p", content: [`Esta política explica qué datos se tratan cuando visitas ${SITE_URL} o me escribes.`] },
         { type: "h2", text: "1. Responsable" },
-        { type: "p", content: [`${SITE_NAME} es la marca independiente de ${FOUNDER_NAME}, persona natural en Perú; no es una empresa constituida. Para cualquier consulta sobre privacidad, escribe a `, MAIL, "."] },
+        { type: "p", content: [`${SITE_NAME} es la marca independiente de ${FOUNDER_NAME}, persona natural en Perú; no es una empresa constituida. Dirección: San Juan de Miraflores, Lima, Perú. Para cualquier consulta sobre privacidad, escribe a `, MAIL, "."] },
         { type: "h2", text: "2. Herramientas que se ejecutan en tu navegador" },
         { type: "p", content: ["Las calculadoras y la comparación estándar de documentos se procesan en tu dispositivo. La excepción es el análisis con IA de El Comparinizador: es opcional y, solo si lo aceptas, envía fragmentos de texto a Cloudflare Workers AI. Cada herramienta publicada en su propio subdominio tiene su propia política."] },
         { type: "h2", text: "3. Formulario de contacto y correo" },
@@ -557,7 +557,7 @@ const enLegal: LegalCopy = {
       blocks: [
         { type: "p", content: [`This policy explains what data is processed when you visit ${SITE_URL} or write to me.`] },
         { type: "h2", text: "1. Data controller" },
-        { type: "p", content: [`${SITE_NAME} is the independent brand of ${FOUNDER_NAME}, an individual based in Peru; it is not an incorporated company. For any privacy question, write to `, MAIL, "."] },
+        { type: "p", content: [`${SITE_NAME} is the independent brand of ${FOUNDER_NAME}, an individual based in Peru; it is not an incorporated company. Address: San Juan de Miraflores, Lima, Peru. For any privacy question, write to `, MAIL, "."] },
         { type: "h2", text: "2. Tools that run in your browser" },
         { type: "p", content: ["The calculators and the standard document comparison are processed on your device. The exception is DocuCompare's AI analysis: it is optional and, only if you accept it, sends text fragments to Cloudflare Workers AI. Each tool published on its own subdomain has its own policy."] },
         { type: "h2", text: "3. Contact form and email" },
