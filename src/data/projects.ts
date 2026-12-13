@@ -4,6 +4,8 @@ export interface Project {
   id: string;
   /** Se muestra en la portada. */
   home: boolean;
+  /** Fuera de la página de proyectos; la de seguridad IA aún puede enlazarlo. */
+  hidden?: boolean;
   name: Record<Locale, string>;
   text: Record<Locale, string>;
   tags: string[];
@@ -72,6 +74,7 @@ export const PROJECTS: Project[] = [
   {
     id: "appointments",
     home: false,
+    hidden: true,
     name: { es: "Citas médicas", en: "Medical appointments" },
     text: {
       es: "Sistema de citas con distintos roles de usuario.",
@@ -82,6 +85,7 @@ export const PROJECTS: Project[] = [
   {
     id: "red-team-lab",
     home: false,
+    hidden: true,
     name: { es: "Laboratorio de red teaming de chatbots", en: "Chatbot red teaming lab" },
     text: {
       es: "Pruebas automatizadas contra un chatbot vulnerable a propósito, con informe de resultados.",

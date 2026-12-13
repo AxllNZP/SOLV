@@ -20,7 +20,7 @@ export default function ProjectsView() {
       <p className="mt-4 max-w-prose leading-relaxed text-muted">{p.pageIntro}</p>
       <p className="mt-2 max-w-prose text-sm text-muted">{p.intro}</p>
       <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {PROJECTS.map((project) => (
+        {PROJECTS.filter((project) => !project.hidden).map((project) => (
           <ProjectCard key={project.id} project={project} heading="h2" />
         ))}
       </ul>
