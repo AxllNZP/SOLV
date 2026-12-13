@@ -50,7 +50,7 @@ export default async function GuiaPage({ params }: Props) {
   if (!guide) notFound();
 
   const url = `${SITE_URL}/guias/${guide.slug}`;
-  const organization = { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL };
+  const organization = { "@type": "Person", "@id": `${SITE_URL}/#person`, name: SITE_NAME, url: SITE_URL };
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [

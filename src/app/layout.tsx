@@ -16,61 +16,36 @@ const archivo = Archivo({
 });
 
 const description =
-  "SOLV is an independent developer's workshop: free web tools that run in your browser, without storing your files on servers. Discover DocuCompare.";
+  "I build automations, custom systems and WhatsApp bots for small businesses. Independent brand from Peru.";
+const defaultTitle = `${SITE_NAME} | Automation and custom systems`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: {
-    default: `${SITE_NAME} | Free Web Tools`,
-    template: `%s | ${SITE_NAME}`,
-  },
+  title: { default: defaultTitle, template: `%s | ${SITE_NAME}` },
   description,
-  keywords: [
-    "SOLV",
-    "independent developer",
-    "web tools",
-    "DocuCompare",
-    "web development",
-    "digital solutions",
-  ],
-  alternates: { canonical: "/" },
   icons: { icon: "/logo-icon.webp", shortcut: "/logo-icon.webp", apple: "/logo-icon.webp" },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: SITE_URL,
-    siteName: SITE_NAME,
-    title: `${SITE_NAME} | Free Web Tools`,
-    description,
-    images: [{ url: "/og-image.webp", alt: SITE_NAME }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${SITE_NAME} | Free Web Tools`,
-    description,
-    images: ["/og-image.webp"],
-  },
+  openGraph: { type: "website", locale: "en_US", siteName: SITE_NAME, title: defaultTitle, description, images: [{ url: "/og-image.webp", alt: SITE_NAME }] },
+  twitter: { card: "summary_large_image", title: defaultTitle, description, images: ["/og-image.webp"] },
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: SITE_NAME,
-      alternateName: "SOLV QUEST",
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: FOUNDER_NAME,
       url: SITE_URL,
-      logo: { "@type": "ImageObject", url: `${SITE_URL}/logo-icon.webp`, width: 512, height: 512 },
-      founder: { "@type": "Person", name: FOUNDER_NAME },
-      contactPoint: { "@type": "ContactPoint", email: CONTACT_EMAIL, contactType: "customer service" },
+      image: `${SITE_URL}/founder.webp`,
+      email: CONTACT_EMAIL,
+      brand: { "@type": "Brand", name: SITE_NAME, logo: `${SITE_URL}/logo-icon.webp` },
     },
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
       name: SITE_NAME,
-      publisher: { "@id": `${SITE_URL}/#organization` },
+      publisher: { "@id": `${SITE_URL}/#person` },
     },
   ],
 };

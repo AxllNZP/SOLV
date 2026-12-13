@@ -17,7 +17,7 @@ export default function Products() {
 
   return (
     <section id="productos" aria-labelledby="tools-title" className="container-page scroll-mt-20 pb-20">
-      <h2 id="tools-title" className="sr-only">
+      <h2 id="tools-title" className="display mb-8 text-3xl font-bold">
         {title}
       </h2>
 

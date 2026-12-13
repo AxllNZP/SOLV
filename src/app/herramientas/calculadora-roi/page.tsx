@@ -29,7 +29,7 @@ export default function CalculadoraRoiPage() {
           applicationCategory: "BusinessApplication",
           operatingSystem: "Web",
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-          publisher: { "@id": `${SITE_URL}/#organization` },
+          publisher: { "@id": `${SITE_URL}/#person` },
         }}
       />
       <RoiView />

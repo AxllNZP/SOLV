@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { useLocale } from "@/components/LocaleProvider";
-import { AI_SECURITY_PATH, AMAZON_FBA_URL, COMPARINIZADOR_URL, CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
+import { routePath } from "@/lib/routes";
+import { AMAZON_FBA_URL, COMPARINIZADOR_URL, CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
 
 const linkClass = "inline-flex min-h-9 items-center text-sm text-muted transition-[color,translate] duration-150 hover:translate-x-0.5 hover:text-foreground hover:underline underline-offset-4 active:text-accent2 motion-reduce:transition-colors motion-reduce:hover:translate-x-0";
 
 export default function Footer() {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
+  const home = routePath("home", locale);
   const f = t.footer;
   const groups = [
     {
@@ -21,14 +23,15 @@ export default function Footer() {
     {
       title: f.servicesTitle,
       links: [
-        { href: "/#soluciones", label: f.customWork },
-        { href: AI_SECURITY_PATH, label: f.aiSecurity },
+        { href: `${home}#soluciones`, label: f.customWork },
+        { href: routePath("aiSecurity", locale), label: f.aiSecurity },
       ],
     },
     {
       title: f.siteTitle,
       links: [
-        { href: "/", label: f.home },
+        { href: home, label: f.home },
+        { href: routePath("projects", locale), label: f.projects },
         { href: "/guias", label: f.guides },
       ],
     },

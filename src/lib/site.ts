@@ -1,4 +1,4 @@
-export const SITE_NAME: string = "SOLV";
+export const SITE_NAME: string = "SOLV QUEST";
 export const SITE_URL: string = "https://solv.quest";
 export const CONTACT_EMAIL: string = "contact@solv.quest";
 export const GMAIL_COMPOSE_URL: string = `https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT_EMAIL}`;
@@ -17,25 +17,58 @@ export type Locale = "es" | "en";
 
 const esCopy = {
   intro: { skip: "Omitir" },
-  meta: { homeTitle: "SOLV | Herramientas web gratuitas" },
+  meta: { homeTitle: "SOLV QUEST | Automatización y sistemas a medida" },
   nav: {
     primary: "Navegación principal",
     tools: "Herramientas",
+    projects: "Proyectos",
     guides: "Guías",
     about: "Quién soy",
     services: "Servicios",
-    aiSecurity: "Seguridad en IA",
+    aiSecurity: "Seguridad IA",
     contact: "Contacto",
     menu: "Abrir menú",
     close: "Cerrar menú",
     switchLabel: "Cambiar idioma",
   },
   hero: {
-    title: "Herramientas gratuitas para tareas concretas.",
-    text: "Compara documentos, calcula márgenes de Amazon FBA y estima el retorno de una automatización. Sin crear cuenta. Las construye y mantiene un desarrollador independiente.",
+    title: "Automatizo las tareas repetitivas de tu negocio",
+    text: "Desarrollo sistemas, automatizaciones y bots a la medida de cómo trabajas. Soy SOLV QUEST, una marca independiente desde Perú.",
+    ctaPrimary: "Cuéntame qué necesitas",
+    ctaSecondary: "Mira lo que he construido",
+  },
+  problems: {
+    title: "¿Te suena alguno de estos?",
+    intro: "Ejemplos de lo que puedo construir para un gimnasio, una tienda o cualquier negocio pequeño.",
+    solutionLabel: "Puedo construir",
+    items: [
+      { problem: "Llevas socios, citas o pedidos en papel o en Excel", solution: "Un sistema web para registrarlos y consultarlos." },
+      { problem: "Se te pasan cobros o vencimientos", solution: "Avisos automáticos de pagos y fechas." },
+      { problem: "Respondes lo mismo por WhatsApp todo el día", solution: "Un bot que responde consultas frecuentes o de stock." },
+      { problem: "Copias datos de un programa a otro", solution: "Una conexión automática entre ambos." },
+    ],
+    note: "Los servicios de terceros que tengan coste (alojamiento, mensajería) se informan antes de empezar.",
+    cta: "Cuéntame tu caso",
+  },
+  projects: {
+    title: "Proyectos",
+    intro: "Trabajo propio que puedes revisar. Ninguno es un encargo de clientes.",
+    badge: "Proyecto personal",
+    code: "Ver código",
+    product: "Abrir",
+    all: "Ver todos los proyectos",
+    pageTitle: "Proyectos personales",
+    pageIntro: "Herramientas, sistemas y laboratorios que he construido para aprender y para resolver problemas concretos.",
+  },
+  aiTeaser: {
+    title: "¿Tu chatbot puede ser manipulado?",
+    text: "Pruebo chatbots y asistentes con IA contra prompt injection (instrucciones escondidas que cambian su comportamiento), jailbreak (saltarse sus límites) y fuga de información. Las pruebas las hago yo y te entrego un informe con lo encontrado.",
+    scope: "Evaluación de alcance limitado, con tu autorización por escrito. No incluye corregir los fallos. Especialización en desarrollo.",
+    cta: "Solicitar evaluación",
+    checks: ["Prompt injection", "Jailbreak", "Fuga de información"],
   },
   tools: {
-    title: "Las herramientas",
+    title: "Herramientas que ya puedes usar",
     docu: {
       name: "El Comparinizador",
       tagline: "Encuentra qué cambió entre dos versiones de un documento.",
@@ -94,26 +127,17 @@ const esCopy = {
     policy: "Leer la política de privacidad",
   },
   founder: {
-    title: "Soy Axell Zurita. Construyo y mantengo estas herramientas.",
+    title: "Soy Axell Zurita. Construyo herramientas y sistemas.",
     name: FOUNDER_NAME,
-    role: "Desarrollador independiente · Fundador de SOLV",
+    role: "Desarrollador independiente · SOLV QUEST",
     bio: [
       "Estudio Ingeniería de Sistemas en la UTP y me centro en automatización de procesos, ciberseguridad y seguridad de la inteligencia artificial (AI Security).",
-      "SOLV es mi taller: aquí publico herramientas pequeñas que resuelven una tarea concreta y explico qué hacen con tus datos.",
+      "SOLV QUEST es mi marca independiente: aquí publico lo que construyo, explico qué hace con tus datos y recibo consultas.",
     ],
     github: "GitHub",
     linkedin: "LinkedIn",
     email: "Correo",
-    emailSubject: "Contacto desde SOLV",
-  },
-  solutions: {
-    title: "También hago trabajo a medida",
-    intro: "Si una herramienta gratuita no basta y tienes un proceso propio que resolver, puedo ayudarte.",
-    items: [
-      { title: "Automatización de procesos", text: "Pipelines de documentos, extracción de datos, scripts e integraciones entre las herramientas que ya usas." },
-      { title: "Web y micro-SaaS", text: "Aplicaciones web ligeras y plataformas internas para un problema concreto." },
-      { title: "Seguridad y privacidad por diseño", text: "Procesamiento en el cliente cuando es viable, cabeceras CSP y defensa en profundidad." },
-    ],
+    emailSubject: "Contacto desde SOLV QUEST",
   },
   methodology: {
     title: "Cómo trabajo",
@@ -128,7 +152,7 @@ const esCopy = {
   faq: [
     {
       q: "¿Cuánto tarda una automatización a medida?",
-      a: "Depende del alcance. Un script o integración puntual puede estar listo en pocos días; una plataforma interna o micro-SaaS suele requerir entre 3 y 8 semanas. Tras el diagnóstico inicial te doy un plazo concreto y entregas parciales.",
+      a: "Depende del alcance. Primero entiendo el problema y después te doy un plazo y un precio por escrito, antes de empezar.",
     },
     {
       q: "¿Mis datos se envían a algún servidor?",
@@ -136,7 +160,7 @@ const esCopy = {
     },
     {
       q: "¿Por qué las herramientas son gratuitas?",
-      a: "Son aplicaciones estáticas de muy bajo coste de alojamiento. No necesitas cuenta ni tarjeta.",
+      a: "Cuestan muy poco de alojar y muestran cómo trabajo. No necesitas cuenta ni tarjeta.",
     },
     {
       q: "¿Qué tan precisos son los cálculos de FBA y la comparación de documentos?",
@@ -145,14 +169,14 @@ const esCopy = {
   ],
   contact: {
     title: "Escríbeme",
-    text: "Cuéntame qué proceso te quita tiempo, o qué falla en una de las herramientas.",
+    text: "Cuéntame qué tarea te quita tiempo o qué quieres construir.",
     gmail: "Abrir en Gmail Web",
-    gmailSubject: "Diagnostico SOLV",
+    gmailSubject: "Consulta para SOLV QUEST",
     copy: "Copiar correo",
     copied: "Copiado",
     form: {
-      name: "Nombre / Empresa",
-      namePlaceholder: "Tu nombre o el de tu empresa",
+      name: "Nombre / Negocio",
+      namePlaceholder: "Tu nombre o el de tu negocio",
       email: "Correo electrónico",
       emailPlaceholder: "tu@correo.com",
       message: "Tu consulta o proyecto",
@@ -161,19 +185,20 @@ const esCopy = {
       sending: "Enviando…",
       success: "Mensaje enviado. Te responderé pronto.",
       error: "No se pudo enviar el mensaje. Revisa tu conexión e inténtalo de nuevo, o escribe al correo.",
-      subject: "Nuevo diagnóstico desde solv.quest",
+      subject: "Nueva consulta desde solv.quest",
       legalBefore: "Al enviar este formulario aceptas la ",
       legalLink: "Política de Privacidad",
       legalAfter: ". Uso tus datos únicamente para responder tu consulta.",
     },
   },
   footer: {
-    description: "Taller técnico independiente: herramientas web gratuitas e ingeniería a medida.",
+    description: "Marca independiente desde Perú: automatizaciones, sistemas a medida y herramientas web.",
     rights: "Todos los derechos reservados.",
     toolsTitle: "Herramientas",
     siteTitle: "Sitio",
     servicesTitle: "Servicios",
     customWork: "Trabajo a medida",
+    projects: "Proyectos",
     legalTitle: "Legal",
     home: "Inicio",
     guides: "Guías",
@@ -191,10 +216,11 @@ export const COPY: Record<Locale, SiteCopy> = {
   es: esCopy,
   en: {
     intro: { skip: "Skip" },
-    meta: { homeTitle: "SOLV | Free Web Tools" },
+    meta: { homeTitle: "SOLV QUEST | Automation and custom systems" },
     nav: {
       primary: "Main navigation",
       tools: "Tools",
+      projects: "Projects",
       guides: "Guides",
       about: "About",
       services: "Services",
@@ -205,11 +231,43 @@ export const COPY: Record<Locale, SiteCopy> = {
       switchLabel: "Switch language",
     },
     hero: {
-      title: "Free tools for specific jobs.",
-      text: "Compare documents, work out Amazon FBA margins and estimate what an automation pays back. No account needed. Built and maintained by an independent developer.",
+      title: "I automate your business's repetitive tasks",
+      text: "I build systems, automations and bots around the way you work. SOLV QUEST is an independent brand based in Peru.",
+      ctaPrimary: "Tell me what you need",
+      ctaSecondary: "See what I've built",
+    },
+    problems: {
+      title: "Does any of this sound familiar?",
+      intro: "Examples of what I can build for a gym, a shop or any small business.",
+      solutionLabel: "I can build",
+      items: [
+        { problem: "Members, bookings or orders live on paper or in Excel", solution: "A web system to record and look them up." },
+        { problem: "Payments and due dates slip through", solution: "Automatic payment and date reminders." },
+        { problem: "You answer the same WhatsApp questions all day", solution: "A bot for common and stock questions." },
+        { problem: "You copy data from one program to another", solution: "An automatic link between them." },
+      ],
+      note: "Third-party services with a cost (hosting, messaging) are stated before we start.",
+      cta: "Tell me your case",
+    },
+    projects: {
+      title: "Projects",
+      intro: "My own work, for you to look at. None of it was commissioned by clients.",
+      badge: "Personal project",
+      code: "View code",
+      product: "Open",
+      all: "See all projects",
+      pageTitle: "Personal projects",
+      pageIntro: "Tools, systems and labs I have built to learn and to solve specific problems.",
+    },
+    aiTeaser: {
+      title: "Can your chatbot be manipulated?",
+      text: "I test AI chatbots and assistants for prompt injection (hidden instructions that change their behavior), jailbreaks (getting past their limits) and information leaks. I run the tests myself and give you a report of what I find.",
+      scope: "Limited-scope assessment, with your written authorization. Fixing the issues is not included. Specialization in progress.",
+      cta: "Request an assessment",
+      checks: ["Prompt injection", "Jailbreak", "Information leaks"],
     },
     tools: {
-      title: "The tools",
+      title: "Tools you can use now",
       docu: {
         name: "DocuCompare",
         tagline: "Find what changed between two versions of a document.",
@@ -268,26 +326,17 @@ export const COPY: Record<Locale, SiteCopy> = {
       policy: "Read the privacy policy",
     },
     founder: {
-      title: "I'm Axell Zurita. I build and maintain these tools.",
+      title: "I'm Axell Zurita. I build tools and systems.",
       name: FOUNDER_NAME,
-      role: "Independent developer · Founder of SOLV",
+      role: "Independent developer · SOLV QUEST",
       bio: [
         "I study Systems Engineering at UTP and focus on process automation, cybersecurity and AI Security.",
-        "SOLV is my workshop: I publish small tools that solve one specific task and explain what they do with your data.",
+        "SOLV QUEST is my independent brand: I publish what I build, explain what it does with your data and take inquiries.",
       ],
       github: "GitHub",
       linkedin: "LinkedIn",
       email: "Email",
-      emailSubject: "Contact from SOLV",
-    },
-    solutions: {
-      title: "I also take on custom work",
-      intro: "If a free tool is not enough and you have a process of your own to fix, I can help.",
-      items: [
-        { title: "Process automation", text: "Document pipelines, data extraction, scripts and integrations between the tools you already use." },
-        { title: "Web apps and micro-SaaS", text: "Lean web applications and internal platforms for one concrete problem." },
-        { title: "Security and privacy by design", text: "Client-side processing where it is viable, CSP headers and defense in depth." },
-      ],
+      emailSubject: "Contact from SOLV QUEST",
     },
     methodology: {
       title: "How I work",
@@ -302,7 +351,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     faq: [
       {
         q: "How long does a custom automation take?",
-        a: "It depends on scope. A one-off script or integration can be ready in a few days; an internal platform or micro-SaaS usually takes 3 to 8 weeks. After the initial diagnosis I give you a concrete timeline and partial deliveries.",
+        a: "It depends on scope. First I understand the problem, then I give you a timeline and a price in writing before starting.",
       },
       {
         q: "Is my data sent to any server?",
@@ -310,7 +359,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       },
       {
         q: "Why are the tools free?",
-        a: "They are static apps that cost very little to host. You need no account or card.",
+        a: "They cost very little to host and show how I work. You need no account or card.",
       },
       {
         q: "How accurate are the FBA calculations and document comparisons?",
@@ -319,14 +368,14 @@ export const COPY: Record<Locale, SiteCopy> = {
     ],
     contact: {
       title: "Get in touch",
-      text: "Tell me which process is eating your time, or what is broken in one of the tools.",
+      text: "Tell me which task is eating your time, or what you want to build.",
       gmail: "Open in Gmail Web",
-      gmailSubject: "SOLV diagnosis",
+      gmailSubject: "Inquiry for SOLV QUEST",
       copy: "Copy email",
       copied: "Copied",
       form: {
-        name: "Name / Company",
-        namePlaceholder: "Your name or your company's",
+        name: "Name / Business",
+        namePlaceholder: "Your name or your business's",
         email: "Email address",
         emailPlaceholder: "you@email.com",
         message: "Your question or project",
@@ -335,19 +384,20 @@ export const COPY: Record<Locale, SiteCopy> = {
         sending: "Sending…",
         success: "Message sent. I will reply soon.",
         error: "The message could not be sent. Check your connection and try again, or send an email.",
-        subject: "New diagnosis request from solv.quest",
+        subject: "New inquiry from solv.quest",
         legalBefore: "By submitting this form, you agree to the ",
         legalLink: "Privacy Policy",
         legalAfter: ". I use your details solely to respond to your inquiry.",
       },
     },
     footer: {
-      description: "An independent technical workshop: free web tools and custom engineering.",
+      description: "An independent brand from Peru: automations, custom systems and web tools.",
       rights: "All rights reserved.",
       toolsTitle: "Tools",
       siteTitle: "Site",
       servicesTitle: "Services",
       customWork: "Custom work",
+      projects: "Projects",
       legalTitle: "Legal",
       home: "Home",
       guides: "Guides",
@@ -384,7 +434,6 @@ export interface LegalCopy {
   pages: Record<LegalPageKey, LegalDocument>;
 }
 
-const BRAND_NAME = "SOLV QUEST";
 const MAIL: LegalSegment = { label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` };
 const COMPARINIZADOR_LINK: LegalSegment = { label: COMPARINIZADOR_URL, href: COMPARINIZADOR_URL };
 const AMAZON_FBA_LINK: LegalSegment = { label: AMAZON_FBA_URL, href: AMAZON_FBA_URL };
@@ -398,7 +447,7 @@ const esLegal: LegalCopy = {
       blocks: [
         { type: "p", content: [`Esta política explica qué datos se tratan cuando visitas ${SITE_URL} o me escribes.`] },
         { type: "h2", text: "1. Responsable" },
-        { type: "p", content: [`${BRAND_NAME} es la marca independiente de ${FOUNDER_NAME}, persona natural en Perú; no es una empresa constituida. Para cualquier consulta sobre privacidad, escribe a `, MAIL, "."] },
+        { type: "p", content: [`${SITE_NAME} es la marca independiente de ${FOUNDER_NAME}, persona natural en Perú; no es una empresa constituida. Para cualquier consulta sobre privacidad, escribe a `, MAIL, "."] },
         { type: "h2", text: "2. Herramientas que se ejecutan en tu navegador" },
         { type: "p", content: ["Las calculadoras y la comparación estándar de documentos se procesan en tu dispositivo. La excepción es el análisis con IA de El Comparinizador: es opcional y, solo si lo aceptas, envía fragmentos de texto a Cloudflare Workers AI. Cada herramienta publicada en su propio subdominio tiene su propia política."] },
         { type: "h2", text: "3. Formulario de contacto y correo" },
@@ -436,7 +485,7 @@ const esLegal: LegalCopy = {
       blocks: [
         { type: "p", content: [`Al usar ${SITE_URL} y sus herramientas aceptas estos términos. Si no estás de acuerdo, no uses el sitio.`] },
         { type: "h2", text: "1. Servicio" },
-        { type: "p", content: [`${BRAND_NAME} es la marca independiente de ${FOUNDER_NAME}. El sitio presenta sus servicios y ofrece:`] },
+        { type: "p", content: [`${SITE_NAME} es la marca independiente de ${FOUNDER_NAME}. El sitio presenta sus servicios y ofrece:`] },
         {
           type: "ul",
           items: [
@@ -467,7 +516,7 @@ const esLegal: LegalCopy = {
         { type: "h2", text: "8. Exclusión de garantías" },
         { type: "p", content: ["El sitio y las herramientas se ofrecen «tal cual», sin garantía de disponibilidad ininterrumpida o ausencia de errores."] },
         { type: "h2", text: "9. Limitación de responsabilidad" },
-        { type: "p", content: [`En la medida permitida por la ley, ${BRAND_NAME} no será responsable de daños indirectos derivados del uso o la imposibilidad de uso del sitio y sus herramientas.`] },
+        { type: "p", content: [`En la medida permitida por la ley, ${SITE_NAME} no será responsable de daños indirectos derivados del uso o la imposibilidad de uso del sitio y sus herramientas.`] },
         { type: "h2", text: "10. Modificaciones" },
         { type: "p", content: ["Estos términos pueden cambiar; el uso continuado del sitio implica su aceptación."] },
         { type: "h2", text: "11. Contacto" },
@@ -508,7 +557,7 @@ const enLegal: LegalCopy = {
       blocks: [
         { type: "p", content: [`This policy explains what data is processed when you visit ${SITE_URL} or write to me.`] },
         { type: "h2", text: "1. Data controller" },
-        { type: "p", content: [`${BRAND_NAME} is the independent brand of ${FOUNDER_NAME}, an individual based in Peru; it is not an incorporated company. For any privacy question, write to `, MAIL, "."] },
+        { type: "p", content: [`${SITE_NAME} is the independent brand of ${FOUNDER_NAME}, an individual based in Peru; it is not an incorporated company. For any privacy question, write to `, MAIL, "."] },
         { type: "h2", text: "2. Tools that run in your browser" },
         { type: "p", content: ["The calculators and the standard document comparison are processed on your device. The exception is DocuCompare's AI analysis: it is optional and, only if you accept it, sends text fragments to Cloudflare Workers AI. Each tool published on its own subdomain has its own policy."] },
         { type: "h2", text: "3. Contact form and email" },
@@ -546,7 +595,7 @@ const enLegal: LegalCopy = {
       blocks: [
         { type: "p", content: [`By using ${SITE_URL} and its tools you accept these terms. If you do not agree, do not use the site.`] },
         { type: "h2", text: "1. Service" },
-        { type: "p", content: [`${BRAND_NAME} is the independent brand of ${FOUNDER_NAME}. The site presents their services and offers:`] },
+        { type: "p", content: [`${SITE_NAME} is the independent brand of ${FOUNDER_NAME}. The site presents their services and offers:`] },
         {
           type: "ul",
           items: [
@@ -577,7 +626,7 @@ const enLegal: LegalCopy = {
         { type: "h2", text: "8. Disclaimer of warranties" },
         { type: "p", content: ["The site and tools are provided \"as is\", with no guarantee of uninterrupted availability or absence of errors."] },
         { type: "h2", text: "9. Limitation of liability" },
-        { type: "p", content: [`To the extent permitted by law, ${BRAND_NAME} will not be liable for indirect damages arising from the use of, or inability to use, the site and its tools.`] },
+        { type: "p", content: [`To the extent permitted by law, ${SITE_NAME} will not be liable for indirect damages arising from the use of, or inability to use, the site and its tools.`] },
         { type: "h2", text: "10. Modifications" },
         { type: "p", content: ["These terms may change; continued use of the site implies acceptance."] },
         { type: "h2", text: "11. Contact" },

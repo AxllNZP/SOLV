@@ -6,8 +6,24 @@ import FaqList from "@/components/FaqList";
 import Contact from "@/components/landing/Contact";
 import { useLocale } from "@/components/LocaleProvider";
 import { AI_SECURITY_COPY, SERVICE_VALUES, type ServiceId } from "@/data/ai-security";
+import { PROJECTS } from "@/data/projects";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
-import { SITE_NAME } from "@/lib/site";
+import { SITE_NAME, type Locale } from "@/lib/site";
+
+const EVIDENCE: Record<Locale, { title: string; text: string; risks: string; cases: string }> = {
+  en: {
+    title: "Practice you can check",
+    text: "These are my own labs, run against test systems, not work done for clients.",
+    risks: "See the risks",
+    cases: "See the test scenarios",
+  },
+  es: {
+    title: "Práctica que puedes revisar",
+    text: "Son laboratorios propios, hechos sobre sistemas de prueba; no son trabajos para clientes.",
+    risks: "Ver los riesgos",
+    cases: "Ver los escenarios de prueba",
+  },
+};
 
 const splitClass = "container-page grid scroll-mt-20 gap-8 pt-20 lg:grid-cols-[2fr_3fr] lg:gap-16";
 
@@ -24,7 +40,7 @@ export default function AiSecurityLanding() {
   const { locale } = useLocale();
   const c = AI_SECURITY_COPY[locale];
   useDocumentTitle(`${c.meta.title} | ${SITE_NAME}`);
-  const [service, setService] = useState<string>(SERVICE_VALUES.custom);
+  const [service, setService] = useState<string>(SERVICE_VALUES.assessment);
   const serviceIds: ServiceId[] = ["assessment", "custom"];
 
   return (
@@ -88,13 +104,16 @@ export default function AiSecurityLanding() {
             <div key={f.url}>
               <h3 className="font-semibold">{f.name}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{f.scope}</p>
-              <ul lang="en" className="mt-4 divide-y divide-border border-y border-border text-sm">
-                {f.risks.map((r) => (
-                  <li key={r} className="py-2">
-                    {r}
-                  </li>
-                ))}
-              </ul>
+              <details className="mt-4 border-y border-border">
+                <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold">{EVIDENCE[locale].risks} ({f.risks.length})</summary>
+                <ul lang="en" className="divide-y divide-border border-t border-border text-sm">
+                  {f.risks.map((r) => (
+                    <li key={r} className="py-2">
+                      {r}
+                    </li>
+                  ))}
+                </ul>
+              </details>
               <a href={f.url} target="_blank" rel="noopener noreferrer" className="link mt-2 inline-flex min-h-11 items-center text-sm text-accent2">
                 {c.frameworks.linkLabel}
               </a>
@@ -105,7 +124,9 @@ export default function AiSecurityLanding() {
 
       <section className="container-page pt-20">
         <Heading title={c.methodology.title} intro={c.methodology.intro} />
-        <div className="mt-8 grid gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+        <details className="mt-6">
+          <summary className="btn btn-secondary cursor-pointer">{EVIDENCE[locale].cases}</summary>
+          <div className="mt-8 grid gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
           {c.methodology.categories.map((cat) => (
             <div key={cat.title} className="border-t border-control pt-3">
               <p className="text-xs font-semibold text-accent2">{cat.refs}</p>
@@ -117,6 +138,24 @@ export default function AiSecurityLanding() {
               </ol>
             </div>
           ))}
+          </div>
+        </details>
+      </section>
+
+      <section className="container-page pt-20">
+        <div className="card rounded-lg border border-border bg-surface p-5 sm:p-8">
+          <h2 className="display text-2xl font-bold">{EVIDENCE[locale].title}</h2>
+          <p className="mt-3 max-w-prose leading-relaxed text-muted">{EVIDENCE[locale].text}</p>
+          <ul className="mt-5 flex flex-wrap gap-3">
+            {PROJECTS.filter((p) => p.id === "agent-lab" || p.id === "red-team-lab").map((p) => (
+              <li key={p.id}>
+                <a href={p.url} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+                  {p.name[locale]}
+                  <Arrow />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

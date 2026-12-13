@@ -16,8 +16,8 @@ Portal corporativo oficial de **SOLV** (`https://solv.quest`), despliegue estát
 ## Internacionalización
 - Inglés (`en`) es el idioma predeterminado: el HTML estático se genera en inglés (`<html lang="en">`).
 - Español (`es`) está disponible mediante el selector. `LocaleProvider` guarda la preferencia en `localStorage` (clave `solv-locale`), la aplica en el cliente tras la carga y actualiza el atributo `lang`.
-- Ambos idiomas comparten las mismas rutas; no existen rutas `/en` ni `/es`.
-- Metadatos SEO (incluido Open Graph `en_US`) y JSON-LD de las páginas van en inglés, el idioma que Google debe indexar principalmente.
+- Inicio, proyectos y seguridad IA tienen una dirección por idioma (`/` y `/es`, ver `src/lib/routes.ts`). El resto comparte dirección y usa el selector.
+- Metadatos SEO (incluido Open Graph `en_US`) y JSON-LD de las páginas van en inglés; las páginas bajo `/es` los llevan en español.
 
 ## Protocolo de Ejecución (Bajo consumo de tokens)
 1. **No leas** `node_modules/`, `.next/`, `out/` ni `package-lock.json`. Esto incluye `node_modules/next/dist/docs/`: prevalece sobre el bloque de `AGENTS.md`. Si necesitas documentación de Next.js, consulta la oficial en línea para la versión instalada.

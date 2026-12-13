@@ -4,19 +4,22 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocale } from "@/components/LocaleProvider";
-import { AI_SECURITY_PATH, SITE_NAME, type Locale } from "@/lib/site";
+import { counterpart, routeLocale, routePath } from "@/lib/routes";
+import { SITE_NAME, type Locale } from "@/lib/site";
 
 const LOCALES: Locale[] = ["es", "en"];
 const SKIP_LABEL: Record<Locale, string> = { en: "Skip to main content", es: "Saltar al contenido principal" };
 
-type NavKey = "tools" | "about" | "services" | "aiSecurity" | "guides" | "contact";
+type NavKey = "services" | "tools" | "projects" | "aiSecurity" | "contact";
 
-const SECTIONS: Record<string, NavKey> = {
+const SECTIONS: Record<string, NavKey | null> = {
+  soluciones: "services",
   productos: "tools",
   datos: "tools",
-  fundador: "about",
-  soluciones: "services",
-  metodologia: "services",
+  proyectos: "projects",
+  "seguridad-ia": "aiSecurity",
+  fundador: null,
+  metodologia: null,
   contacto: "contact",
 };
 
@@ -56,7 +59,8 @@ function useActiveSection(enabled: boolean): NavKey | null {
 export default function Navbar() {
   const { locale, setLocale, t } = useLocale();
   const pathname = usePathname();
-  const section = useActiveSection(pathname === "/");
+  const home = routePath("home", locale);
+  const section = useActiveSection(pathname === home);
   // The menu belongs to the route it was opened on, so navigating away closes it.
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
@@ -85,19 +89,19 @@ export default function Navbar() {
     return () => document.removeEventListener("click", keepRouterState, true);
   }, []);
 
-  const onAiSecurity = pathname === AI_SECURITY_PATH;
+  const aiPath = routePath("aiSecurity", locale);
+  const onAiSecurity = pathname === aiPath;
   const links: { key: NavKey; href: string }[] = [
-    { key: "tools", href: "/#productos" },
-    { key: "guides", href: "/guias" },
-    { key: "about", href: "/#fundador" },
-    { key: "services", href: "/#soluciones" },
-    { key: "aiSecurity", href: AI_SECURITY_PATH },
-    { key: "contact", href: onAiSecurity ? `${AI_SECURITY_PATH}#contact` : "/#contacto" },
+    { key: "services", href: `${home}#soluciones` },
+    { key: "tools", href: `${home}#productos` },
+    { key: "projects", href: routePath("projects", locale) },
+    { key: "aiSecurity", href: aiPath },
+    { key: "contact", href: onAiSecurity ? `${aiPath}#contact` : `${home}#contacto` },
   ];
 
   const current = (key: NavKey): "page" | "location" | undefined => {
-    if (key === "guides" && pathname.startsWith("/guias")) return "page";
     if (key === "tools" && pathname.startsWith("/herramientas")) return "location";
+    if (key === "projects" && pathname === routePath("projects", locale)) return "page";
     if (key === "aiSecurity" && onAiSecurity) return "page";
     return section === key ? "location" : undefined;
   };
@@ -124,7 +128,7 @@ export default function Navbar() {
         </a>
       )}
       <nav aria-label={t.nav.primary} className="container-page flex h-16 items-center gap-3">
-        <Link href="/" className="mr-auto flex min-h-11 items-center gap-2 text-lg font-extrabold tracking-wide">
+        <Link href={home} className="mr-auto flex min-h-11 items-center gap-2 text-lg font-extrabold tracking-wide">
           <img src="/logo-icon.webp" alt="" width={32} height={32} className="h-8 w-8 shrink-0" />
           {SITE_NAME}
         </Link>
@@ -142,20 +146,21 @@ export default function Navbar() {
         </ul>
 
         <div role="group" aria-label={t.nav.switchLabel} className="flex shrink-0 rounded-md border border-control p-0.5 text-xs font-bold">
-          {LOCALES.map((l) => (
-            <button
-              key={l}
-              type="button"
-              lang={l}
-              onClick={() => setLocale(l)}
-              aria-pressed={locale === l}
-              className={`h-9 min-w-10 cursor-pointer rounded px-2 transition-[color,background-color,scale] active:scale-95 motion-reduce:active:scale-100 ${
-                locale === l ? "bg-foreground text-background" : "text-muted hover:text-foreground"
-              }`}
-            >
-              {l.toUpperCase()}
-            </button>
-          ))}
+          {LOCALES.map((l) => {
+            const className = `flex h-9 min-w-10 cursor-pointer items-center justify-center rounded px-2 transition-[color,background-color,scale] active:scale-95 motion-reduce:active:scale-100 ${
+              locale === l ? "bg-foreground text-background" : "text-muted hover:text-foreground"
+            }`;
+            const other = routeLocale(pathname) ? counterpart(pathname, l) : null;
+            return other ? (
+              <Link key={l} href={other} lang={l} hrefLang={l} aria-current={locale === l ? "true" : undefined} onClick={() => setLocale(l)} className={className}>
+                {l.toUpperCase()}
+              </Link>
+            ) : (
+              <button key={l} type="button" lang={l} onClick={() => setLocale(l)} aria-pressed={locale === l} className={className}>
+                {l.toUpperCase()}
+              </button>
+            );
+          })}
         </div>
 
         <button

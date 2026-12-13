@@ -9,10 +9,12 @@ const INTRO_MS = 1350;
  */
 export const INTRO_SCRIPT = `(function(){
 try{
-if(location.pathname!=="/"||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var p=location.pathname.replace(/\\/$/,"")||"/";
+if(p==="/es"||p.indexOf("/es/")===0)document.documentElement.lang="es";
+if((p!=="/"&&p!=="/es")||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 if(sessionStorage.getItem("solv-intro-seen"))return;
 var root=document.documentElement,timer;
-try{if(localStorage.getItem("solv-locale")==="es")root.setAttribute("data-intro-lang","es")}catch(e){}
+try{if(p==="/es")root.setAttribute("data-intro-lang","es")}catch(e){}
 root.setAttribute("data-intro","play");
 new Image().src="/logo-horizontal.webp";
 function done(){

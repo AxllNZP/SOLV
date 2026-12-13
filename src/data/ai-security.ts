@@ -262,7 +262,7 @@ const es: AiSecurityContent = {
   hero: {
     badge: "Seguridad en IA",
     title: "Evaluación de seguridad para agentes de IA",
-    text: "Averigua qué se le puede convencer de hacer a tu agente LLM antes de que lo haga otra persona. Pruebo cómo responde a entradas hostiles y qué alcanza con sus herramientas, y te informo de lo que encuentro.",
+    text: "Averigua qué se le puede convencer de hacer a tu chatbot o agente de IA antes de que lo haga otra persona. Pruebo prompt injection, jailbreak y fuga de información, y te informo de lo que encuentro.",
     audience: "Para fundadores de micro-SaaS, agencias de automatización y startups con agentes conectados a APIs, CRMs, herramientas y documentos internos.",
     ctaPrimary: "Solicitar evaluación",
     ctaSecondary: "Ver qué recibes",
