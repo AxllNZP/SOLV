@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_NAME } from "@/lib/site";
 
-const title = "Cookie Policy";
-const description = `Which cookies may be used on ${SITE_URL}, including Google AdSense advertising cookies, and how to opt out, block or delete them.`;
+const title = "Cookies and storage";
+const description = `What solv.quest stores in your browser and how to delete it.`;
 
 export const metadata: Metadata = {
   title,

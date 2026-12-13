@@ -1,7 +1,7 @@
 # SOLV (`solv.quest`) — Reglas de Proyecto y Optimización
 
 ## Objetivo
-Portal corporativo oficial de **SOLV** (`https://solv.quest`), despliegue estático (`output: 'export'`) en Cloudflare Workers Static Assets ($0/mes), cumpliendo requisitos de aprobación de **Google AdSense** (`ca-pub-6708132675087655`).
+Portal corporativo oficial de **SOLV** (`https://solv.quest`), despliegue estático (`output: 'export'`) en Cloudflare Workers Static Assets ($0/mes), con **Google AdSense** en pausa (`ca-pub-6708132675087655`): sin script; `ads.txt` se conserva.
 
 ## Stack y Restricciones
 - Next.js (App Router) con `output: 'export'` y `images: { unoptimized: true }`.

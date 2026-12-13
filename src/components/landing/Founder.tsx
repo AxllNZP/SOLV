@@ -2,7 +2,7 @@
 
 import MatrixLayer from "@/components/landing/MatrixLayer";
 import { useLocale } from "@/components/LocaleProvider";
-import { FOUNDER_GMAIL_URL, GITHUB_URL, LINKEDIN_URL } from "@/lib/site";
+import { GITHUB_URL, GMAIL_COMPOSE_URL, LINKEDIN_URL } from "@/lib/site";
 
 export default function Founder() {
   const { t } = useLocale();
@@ -10,7 +10,7 @@ export default function Founder() {
   const links = [
     { href: GITHUB_URL, label: f.github, rel: "me noopener" },
     { href: LINKEDIN_URL, label: f.linkedin, rel: "me noopener" },
-    { href: `${FOUNDER_GMAIL_URL}&su=${encodeURIComponent(f.emailSubject)}`, label: f.email, rel: "noopener noreferrer" },
+    { href: `${GMAIL_COMPOSE_URL}&su=${encodeURIComponent(f.emailSubject)}`, label: f.email, rel: "noopener noreferrer" },
   ];
 
   return (

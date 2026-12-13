@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_NAME } from "@/lib/site";
 
 const title = "Privacy Policy";
-const description = `How ${SITE_NAME} handles visitor data on ${SITE_URL}: in-browser tools, the contact form, Google AdSense cookies and your privacy rights.`;
+const description = `How SOLV QUEST handles visitor data: in-browser tools, the contact form, cookieless analytics and your privacy rights.`;
 
 export const metadata: Metadata = {
   title,
