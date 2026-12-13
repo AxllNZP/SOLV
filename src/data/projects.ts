@@ -36,6 +36,8 @@ export const PROJECTS: Project[] = [
       en: "A system to register documents, route them between departments and look up their history.",
     },
     tags: ["Java", "Spring Boot", "PostgreSQL", "Angular"],
+    url: "https://github.com/AxllNZP/sgd-backend",
+    link: "code",
   },
   {
     id: "whatsapp-stock",
@@ -46,6 +48,8 @@ export const PROJECTS: Project[] = [
       en: "Prototype assistant that answers inventory questions over WhatsApp.",
     },
     tags: ["Python", "Flask", "SQLite"],
+    url: "https://github.com/AxllNZP/TIA-MARY",
+    link: "code",
   },
   {
     id: "docucompare",
