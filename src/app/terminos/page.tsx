@@ -9,8 +9,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/terminos" },
-  openGraph: { type: "website", siteName: SITE_NAME, title, description, url: "/terminos", locale: "en_US", images: ["/og-image.webp"] },
-  twitter: { card: "summary_large_image", title, description, images: ["/og-image.webp"] },
+  openGraph: { type: "website", siteName: SITE_NAME, title, description, url: "/terminos", locale: "en_US", images: ["/og-image.png"] },
+  twitter: { card: "summary_large_image", title, description, images: ["/og-image.png"] },
 };
 
 export default function Terminos() {

@@ -13,8 +13,8 @@ export const metadata: Metadata = {
   title: title,
   description,
   alternates: languageAlternates("projects", "es"),
-  openGraph: { type: "website", locale: "es_PE", url, siteName: SITE_NAME, title: socialTitle, description, images: [{ url: "/og-image.webp", alt: SITE_NAME }] },
-  twitter: { card: "summary_large_image", title: socialTitle, description, images: ["/og-image.webp"] },
+  openGraph: { type: "website", locale: "es_PE", url, siteName: SITE_NAME, title: socialTitle, description, images: [{ url: "/og-image.png", alt: SITE_NAME }] },
+  twitter: { card: "summary_large_image", title: socialTitle, description, images: ["/og-image.png"] },
 };
 
 export default function Proyectos() {

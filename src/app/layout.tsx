@@ -24,8 +24,8 @@ export const metadata: Metadata = {
   title: { default: defaultTitle, template: `%s | ${SITE_NAME}` },
   description,
   icons: { icon: "/logo-icon.webp", shortcut: "/logo-icon.webp", apple: "/logo-icon.webp" },
-  openGraph: { type: "website", locale: "en_US", siteName: SITE_NAME, title: defaultTitle, description, images: [{ url: "/og-image.webp", alt: SITE_NAME }] },
-  twitter: { card: "summary_large_image", title: defaultTitle, description, images: ["/og-image.webp"] },
+  openGraph: { type: "website", locale: "en_US", siteName: SITE_NAME, title: defaultTitle, description, images: [{ url: "/og-image.png", alt: SITE_NAME }] },
+  twitter: { card: "summary_large_image", title: defaultTitle, description, images: ["/og-image.png"] },
 };
 
 const jsonLd = {

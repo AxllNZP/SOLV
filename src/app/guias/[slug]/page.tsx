@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import GuideArticleView from "@/components/guides/GuideArticleView";
 import JsonLd from "@/components/JsonLd";
 import { formatDate, getGuide, GUIDES, localize, readingMinutes, wordCount } from "@/data/guides";
+import { META_DESCRIPTIONS } from "@/data/meta-descriptions";
 import { FOUNDER_NAME, LINKEDIN_URL, SITE_NAME, SITE_URL } from "@/lib/site";
 
 interface Props {
@@ -19,7 +20,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const guide = getGuide((await params).slug);
   if (!guide) return {};
   const url = `/guias/${guide.slug}`;
-  const { title, description } = guide.en;
+  const { title } = guide.en;
+  const description = META_DESCRIPTIONS[guide.slug] ?? guide.en.description;
   return {
     title,
     description,
@@ -34,13 +36,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url,
       publishedTime: guide.published,
       modifiedTime: guide.updated,
-      images: ["/og-image.webp"],
+      images: ["/og-image.png"],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/og-image.webp"],
+      images: ["/og-image.png"],
     },
   };
 }
@@ -63,7 +65,7 @@ export default async function GuiaPage({ params }: Props) {
         dateModified: guide.updated,
         wordCount: wordCount(guide.en),
         mainEntityOfPage: url,
-        image: `${SITE_URL}/og-image.webp`,
+        image: `${SITE_URL}/og-image.png`,
         author: { "@type": "Person", name: FOUNDER_NAME, url: LINKEDIN_URL, worksFor: organization },
         publisher: { ...organization, logo: { "@type": "ImageObject", url: `${SITE_URL}/logo-icon.webp` } },
       },
