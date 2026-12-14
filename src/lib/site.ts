@@ -60,6 +60,52 @@ const esCopy = {
     pageTitle: "Proyectos personales",
     pageIntro: "Herramientas, sistemas y laboratorios que he construido para aprender y para resolver problemas concretos.",
   },
+  webPages: {
+    title: "Páginas web para tu negocio",
+    intro: "Tu propia página con citas por WhatsApp y dominio .com incluido el primer año.",
+    offer: "Precio de lanzamiento para los primeros 5 clientes, a cambio de mostrar tu web como ejemplo y dejar un comentario.",
+    recommended: "Recomendado",
+    regular: "Precio normal",
+    plans: [
+      {
+        name: "Esencial",
+        was: "S/ 350",
+        price: "S/ 250",
+        items: [
+          "Servicios, horario, quién atiende y mapa de 1 sede",
+          "Citas por WhatsApp",
+          "Galería de 6 fotos y animaciones básicas"
+        ],
+        upkeep: "Mantenimiento opcional: S/ 30 al mes"
+      },
+      {
+        name: "Profesional",
+        was: "S/ 700",
+        price: "S/ 450",
+        items: [
+          "Animaciones de tus servicios y horario en vivo",
+          "Cotizador o guía para tu cliente",
+          "Hasta 2 sedes, 12 fotos, promociones y preguntas"
+        ],
+        upkeep: "Mantenimiento opcional: S/ 30 al mes"
+      },
+      {
+        name: "Premium",
+        was: "S/ 1,200",
+        price: "S/ 800",
+        items: [
+          "Todo lo del Profesional y un simulador ilustrado",
+          "Hasta 3 sedes y 30 fotos",
+          "Ayuda con tu perfil de Google Maps"
+        ],
+        upkeep: "Mantenimiento opcional: S/ 60 al mes"
+      }
+    ],
+    note: "50 % de adelanto. Desde el segundo año pagas la renovación del dominio. Tienda virtual, cobros en línea y sistemas con base de datos se cotizan aparte.",
+    cta: "Quiero mi página",
+    demo: "Ver un ejemplo sencillo",
+    demoNote: "El ejemplo es solo una muestra de lo que se puede hacer. No es un trabajo de cliente, ni el resultado final de tu página, ni representa un plan en particular."
+  },
   aiTeaser: {
     title: "¿Tu chatbot puede ser manipulado?",
     text: "Pruebo chatbots y asistentes con IA contra prompt injection (instrucciones escondidas que cambian su comportamiento), jailbreak (saltarse sus límites) y fuga de información. Las pruebas las hago yo y te entrego un informe con lo encontrado.",
@@ -258,6 +304,52 @@ export const COPY: Record<Locale, SiteCopy> = {
       all: "See all projects",
       pageTitle: "Personal projects",
       pageIntro: "Tools, systems and labs I have built to learn and to solve specific problems.",
+    },
+    webPages: {
+      title: "Websites for your business",
+      intro: "Your own website with bookings over WhatsApp and a .com domain included for the first year.",
+      offer: "Launch price for the first 5 clients, in exchange for showing your site as an example and leaving a comment.",
+      recommended: "Recommended",
+      regular: "Regular price",
+      plans: [
+        {
+          name: "Essential",
+          was: "S/ 350",
+          price: "S/ 250",
+          items: [
+            "Services, hours, who attends and a map for 1 location",
+            "Bookings over WhatsApp",
+            "6-photo gallery and basic animations"
+          ],
+          upkeep: "Optional maintenance: S/ 30 a month"
+        },
+        {
+          name: "Professional",
+          was: "S/ 700",
+          price: "S/ 450",
+          items: [
+            "Animations of your services and live opening hours",
+            "Quote builder or guide for your customers",
+            "Up to 2 locations, 12 photos, offers and FAQ"
+          ],
+          upkeep: "Optional maintenance: S/ 30 a month"
+        },
+        {
+          name: "Premium",
+          was: "S/ 1,200",
+          price: "S/ 800",
+          items: [
+            "Everything in Professional plus an illustrated simulator",
+            "Up to 3 locations and 30 photos",
+            "Help with your Google Maps profile"
+          ],
+          upkeep: "Optional maintenance: S/ 60 a month"
+        }
+      ],
+      note: "50% paid up front. From the second year you pay the domain renewal. Online stores, online payments and database systems are quoted separately.",
+      cta: "I want my website",
+      demo: "See a simple example (in Spanish)",
+      demoNote: "The example is only a sample of what can be done. It is not client work, not the final result for your site, and does not represent any particular plan."
     },
     aiTeaser: {
       title: "Can your chatbot be manipulated?",
