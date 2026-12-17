@@ -19,7 +19,7 @@ export default function IntroSequence() {
               {
                 clipPath: `inset(${i * SLICE}% 0 ${100 - (i + 1) * SLICE}% 0)`,
                 "--from": `${(i % 2 ? 1 : -1) * (14 + ((i * 11) % 23))}%`,
-                animationDelay: `${((i * 3) % SLICES) * 45}ms`,
+                animationDelay: `${((i * 3) % SLICES) * 20}ms`,
               } as React.CSSProperties
             }
           />

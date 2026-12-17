@@ -36,6 +36,18 @@ const esCopy = {
     text: "Desarrollo sistemas, automatizaciones y bots a la medida de cómo trabajas. Soy SOLV QUEST, una marca independiente desde Perú.",
     ctaPrimary: "Cuéntame qué necesitas",
     ctaSecondary: "Mira lo que he construido",
+    toolsLabel: "Herramientas gratis:",
+    badge: "Webs · Micro-SaaS · Sistemas · Seguridad IA",
+    fbaShort: "Calculadora FBA",
+  },
+  capabilities: {
+    title: "Qué construyo",
+    items: [
+      { title: "Sistemas y seguridad de IA", text: "Sistemas con varias partes que tienen que funcionar juntas, y pruebas de seguridad para asistentes de IA.", cta: "Ver seguridad IA" },
+      { title: "Páginas web", text: "La página de tu negocio, con citas por WhatsApp y dominio propio.", cta: "Ver planes" },
+      { title: "Micro-SaaS y microservicios", text: "Herramientas y servicios pequeños que resuelven una tarea concreta.", cta: "Probar las herramientas" },
+    ],
+    systemParts: ["Usuarios, datos e integraciones", "Automatizaciones y bots", "Prompt injection y jailbreak"],
   },
   problems: {
     title: "¿Te suena alguno de estos?",
@@ -48,7 +60,7 @@ const esCopy = {
       { problem: "Copias datos de un programa a otro", solution: "Una conexión automática entre ambos." },
     ],
     note: "Los servicios de terceros que tengan coste (alojamiento, mensajería) se informan antes de empezar.",
-    cta: "Cuéntame tu caso",
+    cta: "Cuéntame qué necesitas",
   },
   projects: {
     title: "Proyectos",
@@ -101,7 +113,7 @@ const esCopy = {
         upkeep: "Mantenimiento opcional: S/ 60 al mes"
       }
     ],
-    note: "50 % de adelanto. Desde el segundo año pagas la renovación del dominio. Tienda virtual, cobros en línea y sistemas con base de datos se cotizan aparte.",
+    note: "Precios en soles peruanos (S/). 50 % de adelanto. Desde el segundo año pagas la renovación del dominio. Tienda virtual, cobros en línea y sistemas con base de datos se cotizan aparte.",
     cta: "Quiero mi página",
     demo: "Ver un ejemplo sencillo",
     demoNote: "El ejemplo es solo una muestra de lo que se puede hacer. No es un trabajo de cliente, ni el resultado final de tu página, ni representa un plan en particular."
@@ -148,6 +160,7 @@ const esCopy = {
       ledgerLabel: "Cómo se llega al beneficio",
       ledger: ["Precio de venta", "Comisión por referencia", "Tarifas FBA", "Costes de tu producto"],
       result: "Beneficio por unidad",
+      exampleNote: "Ejemplo ilustrativo con los valores iniciales de la calculadora: venta de $29.99, categoría «Everything Else», 12 oz, temporada alta. Las tarifas FBA incluyen recargo y almacenamiento; tus costes, $3 de publicidad.",
     },
     roi: {
       name: "Calculadora de ROI de automatización",
@@ -281,6 +294,18 @@ export const COPY: Record<Locale, SiteCopy> = {
       text: "I build systems, automations and bots around the way you work. SOLV QUEST is an independent brand based in Peru.",
       ctaPrimary: "Tell me what you need",
       ctaSecondary: "See what I've built",
+      toolsLabel: "Free tools:",
+      badge: "Web · Micro-SaaS · Systems · AI Security",
+      fbaShort: "FBA calculator",
+    },
+    capabilities: {
+      title: "What I build",
+      items: [
+        { title: "Systems and AI security", text: "Systems whose parts have to work together, and security testing for AI assistants.", cta: "See AI security" },
+        { title: "Websites", text: "Your business website, with WhatsApp bookings and its own domain.", cta: "See plans" },
+        { title: "Micro-SaaS and microservices", text: "Small tools and services that solve one specific task.", cta: "Try the tools" },
+      ],
+      systemParts: ["Users, data and integrations", "Automations and bots", "Prompt injection and jailbreaks"],
     },
     problems: {
       title: "Does any of this sound familiar?",
@@ -293,7 +318,7 @@ export const COPY: Record<Locale, SiteCopy> = {
         { problem: "You copy data from one program to another", solution: "An automatic link between them." },
       ],
       note: "Third-party services with a cost (hosting, messaging) are stated before we start.",
-      cta: "Tell me your case",
+      cta: "Tell me what you need",
     },
     projects: {
       title: "Projects",
@@ -346,7 +371,7 @@ export const COPY: Record<Locale, SiteCopy> = {
           upkeep: "Optional maintenance: S/ 60 a month"
         }
       ],
-      note: "50% paid up front. From the second year you pay the domain renewal. Online stores, online payments and database systems are quoted separately.",
+      note: "Prices are in Peruvian soles (S/). 50% paid up front. From the second year you pay the domain renewal. Online stores, online payments and database systems are quoted separately.",
       cta: "I want my website",
       demo: "See a simple example (in Spanish)",
       demoNote: "The example is only a sample of what can be done. It is not client work, not the final result for your site, and does not represent any particular plan."
@@ -393,6 +418,7 @@ export const COPY: Record<Locale, SiteCopy> = {
         ledgerLabel: "How profit is worked out",
         ledger: ["Sale price", "Referral fee", "FBA fees", "Your product costs"],
         result: "Profit per unit",
+        exampleNote: "Illustrative example using the calculator's starting values: $29.99 sale, Everything Else category, 12 oz, peak season. FBA fees include surcharge and storage; your costs include $3 of ads.",
       },
       roi: {
         name: "Automation ROI calculator",

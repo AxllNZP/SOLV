@@ -11,7 +11,7 @@ export default function WebPages() {
 
   return (
     <section id="paginas-web" aria-labelledby="web-title" className="container-page scroll-mt-20 pb-20">
-      <h2 id="web-title" className="display text-3xl font-bold">
+      <h2 id="web-title" data-reveal="" className="display text-3xl font-bold">
         {w.title}
       </h2>
       <p className="mt-3 max-w-prose leading-relaxed text-muted">{w.intro}</p>
@@ -20,7 +20,8 @@ export default function WebPages() {
         {w.plans.map((plan, i) => (
           <li
             key={plan.name}
-            className={`card flex flex-col rounded-lg border bg-surface p-5 sm:p-6 ${i === 1 ? "border-accent2" : "border-border"}`}
+            data-reveal=""
+            className={`spot lift flex flex-col rounded-lg border bg-surface p-5 sm:p-6 ${i === 1 ? "border-accent2" : "border-border"}`}
           >
             <div className="flex items-center justify-between gap-3">
               <h3 className="text-lg font-bold">{plan.name}</h3>

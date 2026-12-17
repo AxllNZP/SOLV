@@ -12,9 +12,37 @@ export interface Project {
   /** Solo se enlaza código o producto que se puede publicar tal como está. */
   url?: string;
   link?: "code" | "product";
+  /** Texto del botón principal de un producto que se puede usar ya. */
+  cta?: Record<Locale, string>;
 }
 
 export const PROJECTS: Project[] = [
+  {
+    id: "docucompare",
+    home: false,
+    name: { es: "El Comparinizador", en: "DocuCompare" },
+    text: {
+      es: "Compara dos versiones de un documento y muestra qué cambió, con OCR para páginas escaneadas.",
+      en: "Compares two versions of a document and shows what changed, with OCR for scanned pages.",
+    },
+    tags: ["OCR", "Cloudflare Workers AI"],
+    url: "https://comparinizador.solv.quest",
+    link: "product",
+    cta: { es: "Abrir El Comparinizador", en: "Open DocuCompare" },
+  },
+  {
+    id: "fba",
+    home: false,
+    name: { es: "Calculadora de beneficio Amazon FBA", en: "Amazon FBA profit calculator" },
+    text: {
+      es: "Estima comisiones, tarifas, margen y retorno por unidad para vendedores de Amazon US.",
+      en: "Estimates fees, margin and return per unit for Amazon US sellers.",
+    },
+    tags: ["Amazon US"],
+    url: "https://amazon-fba.solv.quest",
+    link: "product",
+    cta: { es: "Abrir calculadora FBA", en: "Open FBA calculator" },
+  },
   {
     id: "agent-lab",
     home: true,
@@ -50,30 +78,6 @@ export const PROJECTS: Project[] = [
     tags: ["Python", "Flask", "SQLite"],
     url: "https://github.com/AxllNZP/TIA-MARY",
     link: "code",
-  },
-  {
-    id: "docucompare",
-    home: false,
-    name: { es: "El Comparinizador", en: "DocuCompare" },
-    text: {
-      es: "Compara dos versiones de un documento y muestra qué cambió, con OCR para páginas escaneadas.",
-      en: "Compares two versions of a document and shows what changed, with OCR for scanned pages.",
-    },
-    tags: ["OCR", "Cloudflare Workers AI"],
-    url: "https://comparinizador.solv.quest",
-    link: "product",
-  },
-  {
-    id: "fba",
-    home: false,
-    name: { es: "Calculadora de beneficio Amazon FBA", en: "Amazon FBA profit calculator" },
-    text: {
-      es: "Estima comisiones, tarifas, margen y retorno por unidad para vendedores de Amazon US.",
-      en: "Estimates fees, margin and return per unit for Amazon US sellers.",
-    },
-    tags: ["Amazon US"],
-    url: "https://amazon-fba.solv.quest",
-    link: "product",
   },
   {
     id: "appointments",

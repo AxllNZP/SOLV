@@ -1,5 +1,5 @@
-/** Total time on screen. The CSS fade starts 300 ms before this. */
-const INTRO_MS = 1350;
+/** Total time on screen. The CSS fade starts 200 ms before this. */
+const INTRO_MS = 750;
 
 /**
  * Runs in <head>, before first paint. Plays the intro only on a first Home load

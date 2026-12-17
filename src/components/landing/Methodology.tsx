@@ -8,8 +8,8 @@ export default function Methodology() {
 
   return (
     <section id="metodologia" className="container-page scroll-mt-20 py-16">
-      <h2 className="text-lg font-bold">{t.methodology.title}</h2>
-      <ol className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <h2 className="display text-3xl font-bold">{t.methodology.title}</h2>
+      <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {t.methodology.steps.map((s, i) => (
           <li key={s.title} className="border-t border-control pt-3">
             <h3 className="font-semibold">
@@ -22,7 +22,7 @@ export default function Methodology() {
       </ol>
 
       <div className="mt-20 grid gap-6 lg:grid-cols-[2fr_3fr] lg:gap-16">
-        <h2 className="display text-2xl font-bold">{t.methodology.faqTitle}</h2>
+        <h2 className="display text-3xl font-bold">{t.methodology.faqTitle}</h2>
         <FaqList items={t.faq} />
       </div>
     </section>

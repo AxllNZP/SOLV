@@ -7,7 +7,7 @@ Portal corporativo oficial de **SOLV** (`https://solv.quest`), despliegue estát
 - Next.js (App Router) con `output: 'export'` y `images: { unoptimized: true }`.
 - TypeScript estricto y Tailwind CSS.
 - Idioma: bilingüe EN/ES (ver "Internacionalización").
-- Estética: modo oscuro grafito/azul marino profundo (`#0B0F19`) con acentos azul eléctrico (`#3B82F6`) y cian (`#06B6D4`).
+- Estética: "terminal moderno": carbón casi negro (`#07090C`), un solo acento cian (`#22D3EE`), tipografía monoespaciada en detalles técnicos. Movimiento nativo (Canvas 2D y CSS), sin librerías de animación, y siempre con `prefers-reduced-motion`.
 - Contacto oficial: `contact@solv.quest`.
 - Producto principal enlazado: **DocuCompare** en inglés, **El Comparinizador** en español (`https://comparinizador.solv.quest`).
 - Segundo producto enlazado: **Amazon FBA Profit & Fee Calculator (2026)** (`https://amazon-fba.solv.quest`).

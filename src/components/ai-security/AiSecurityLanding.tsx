@@ -143,7 +143,7 @@ export default function AiSecurityLanding() {
       </section>
 
       <section className="container-page pt-20">
-        <div className="card rounded-lg border border-border bg-surface p-5 sm:p-8">
+        <div className="rounded-lg border border-border bg-surface p-5 sm:p-8">
           <h2 className="display text-2xl font-bold">{EVIDENCE[locale].title}</h2>
           <p className="mt-3 max-w-prose leading-relaxed text-muted">{EVIDENCE[locale].text}</p>
           <ul className="mt-5 flex flex-wrap gap-3">

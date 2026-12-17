@@ -9,6 +9,9 @@ import { AMAZON_FBA_URL, COMPARINIZADOR_URL } from "@/lib/site";
 
 const delay = (ms: number) => ({ "--step": `${ms}ms` }) as React.CSSProperties;
 
+/** Cifras que muestra la calculadora publicada con sus valores iniciales (temporada alta). */
+const FBA_EXAMPLE = { lines: ["$29.99", "$4.50", "$4.77", "$10.50"], result: "$10.22" };
+
 export default function Products() {
   const { t } = useLocale();
   const { docu, fba, roi, title } = t.tools;
@@ -17,29 +20,35 @@ export default function Products() {
 
   return (
     <section id="productos" aria-labelledby="tools-title" className="container-page scroll-mt-20 pb-20">
-      <h2 id="tools-title" className="display mb-8 text-3xl font-bold">
+      <h2 id="tools-title" data-reveal="" className="display mb-8 text-3xl font-bold">
         {title}
       </h2>
 
-      <article className="card grid grid-cols-1 overflow-hidden rounded-lg border border-border bg-surface lg:grid-cols-[5fr_7fr]">
-        <div className="p-5 sm:p-8">
-          <h3 className="display text-2xl font-bold sm:text-3xl">{docu.name}</h3>
+      <div className="grid gap-4 lg:grid-cols-12">
+      <article data-reveal="" className="spot lift grid grid-cols-1 overflow-hidden rounded-lg border border-border bg-surface lg:col-span-12 lg:grid-cols-[5fr_7fr] lg:grid-rows-[auto_1fr]">
+        <div className="p-5 pb-0 sm:p-8 sm:pb-0 lg:col-start-1">
+          <h3 className="display text-2xl font-bold">{docu.name}</h3>
           <p className="mt-3 text-lg leading-snug">{docu.tagline}</p>
           <p className="mt-3 text-sm leading-relaxed text-muted">{docu.description}</p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
+          <div className="my-6 flex flex-wrap items-center gap-x-4 gap-y-3">
             <a href={COMPARINIZADOR_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
               {docu.cta}
               <Arrow />
             </a>
             <span className="text-sm text-muted">{docu.meta}</span>
           </div>
-          <p className="mt-6 border-t border-border pt-4 text-sm leading-relaxed text-muted">{docu.privacy}</p>
         </div>
-        <DocuDemo />
+        {/* En móvil la demo va junto al botón; la nota de privacidad, debajo. */}
+        <div className="grid min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <DocuDemo />
+        </div>
+        <div className="px-5 pb-5 sm:px-8 sm:pb-8 lg:col-start-1">
+          <p className="pt-4 text-sm leading-relaxed text-muted lg:border-t lg:border-border">{docu.privacy}</p>
+        </div>
       </article>
 
-      <article className="grid gap-8 py-12 md:grid-cols-[5fr_6fr] md:gap-12 md:py-16">
-        <div className="md:order-2">
+      <article data-reveal="" className="spot lift grid grid-cols-1 overflow-hidden rounded-lg border border-border bg-surface lg:col-span-8 lg:grid-cols-2">
+        <div className="p-5 sm:p-8 lg:order-2">
           <h3 className="display text-2xl font-bold">{fba.name}</h3>
           <p className="mt-3 text-lg leading-snug">{fba.tagline}</p>
           <p className="mt-3 max-w-prose text-sm leading-relaxed text-muted">{fba.description}</p>
@@ -51,27 +60,30 @@ export default function Products() {
             <span className="text-sm text-muted">{fba.meta}</span>
           </div>
         </div>
-        <div ref={ledgerRef} className="demo self-center font-mono text-sm md:order-1">
+        <div ref={ledgerRef} className="demo flex min-w-0 flex-col justify-center border-t border-border bg-well p-5 font-mono text-sm sm:p-6 lg:order-1 lg:border-r lg:border-t-0">
           <p className="mb-2 font-sans text-sm text-muted">{fba.ledgerLabel}</p>
           <ul>
             {fba.ledger.map((item, i) => (
-              <li key={item} className="ledger-row grid grid-cols-[1.5rem_1fr] border-b border-border py-2.5" style={delay(i * 280)}>
+              <li key={item} className="ledger-row grid grid-cols-[1.5rem_1fr_auto] gap-x-2 border-b border-border py-2.5" style={delay(i * 280)}>
                 <span aria-hidden="true" className="text-muted">{i === 0 ? "" : "−"}</span>
                 {item}
+                <span className="tabular-nums">{FBA_EXAMPLE.lines[i]}</span>
               </li>
             ))}
           </ul>
           <p
-            className="ledger-row grid grid-cols-[1.5rem_1fr] border-b-2 border-control py-3 font-semibold"
+            className="ledger-row grid grid-cols-[1.5rem_1fr_auto] gap-x-2 border-b-2 border-control py-3 font-semibold"
             style={delay(fba.ledger.length * 280)}
           >
             <span aria-hidden="true" className="text-accent2">=</span>
             {fba.result}
+            <span className="tabular-nums">{FBA_EXAMPLE.result}</span>
           </p>
+          <p className="mt-3 font-sans text-xs leading-relaxed text-muted">{fba.exampleNote}</p>
         </div>
       </article>
 
-      <article className="card-row grid gap-5 border-y border-border py-6 md:grid-cols-[1fr_16rem_auto] md:items-center md:gap-8">
+      <article data-reveal="" className="spot lift flex flex-col justify-between gap-6 rounded-lg border border-border bg-surface p-5 sm:p-8 lg:col-span-4">
         <div>
           <h3 className="text-lg font-bold">{roi.name}</h3>
           <p className="mt-1 text-sm text-muted">{roi.text}</p>
@@ -86,11 +98,12 @@ export default function Products() {
             <text x="154" y="52" className="demo-fade fill-foreground text-[11px]" style={delay(800)}>{roi.payback}</text>
           </svg>
         </figure>
-        <Link href="/herramientas/calculadora-roi" className="btn btn-secondary justify-self-start">
+        <Link href="/herramientas/calculadora-roi" className="btn btn-secondary self-start">
           {roi.cta}
           <Arrow />
         </Link>
       </article>
+      </div>
     </section>
   );
 }

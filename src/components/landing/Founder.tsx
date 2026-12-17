@@ -26,7 +26,7 @@ export default function Founder() {
           className="aspect-square w-48 rounded-lg border border-control object-cover md:w-full"
         />
         <div>
-          <h2 className="display max-w-2xl text-3xl font-bold leading-tight md:text-4xl">{f.title}</h2>
+          <h2 className="display max-w-2xl text-3xl font-bold leading-tight">{f.title}</h2>
           <p className="mt-3 text-sm font-medium text-accent2">{f.role}</p>
           {f.bio.map((paragraph) => (
             <p key={paragraph} className="mt-4 max-w-prose leading-relaxed text-muted">

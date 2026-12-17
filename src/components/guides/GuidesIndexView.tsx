@@ -53,7 +53,7 @@ export default function GuidesIndexView({ guides, roiPath }: { guides: GuideSumm
         ))}
       </ul>
 
-      <section className="card mt-12 grid gap-5 rounded-lg border border-border bg-surface p-6 md:grid-cols-[1fr_auto] md:items-center md:gap-10 md:p-8">
+      <section className="mt-12 grid gap-5 rounded-lg border border-border bg-surface p-6 md:grid-cols-[1fr_auto] md:items-center md:gap-10 md:p-8">
         <div>
           <h2 className="text-xl font-bold">{ui.roiTitle}</h2>
           <p className="mt-2 max-w-prose text-sm leading-6 text-muted">{ui.roiText}</p>

@@ -13,8 +13,10 @@ const SKIP_LABEL: Record<Locale, string> = { en: "Skip to main content", es: "Sa
 type NavKey = "services" | "tools" | "projects" | "aiSecurity" | "contact";
 
 const SECTIONS: Record<string, NavKey | null> = {
+  capacidades: "services",
   soluciones: "services",
   productos: "tools",
+  "paginas-web": "services",
   datos: "tools",
   proyectos: "projects",
   "seguridad-ia": "aiSecurity",
@@ -128,8 +130,8 @@ export default function Navbar() {
         </a>
       )}
       <nav aria-label={t.nav.primary} className="container-page flex h-16 items-center gap-3">
-        <Link href={home} className="mr-auto flex min-h-11 items-center gap-2 text-lg font-extrabold tracking-wide">
-          <img src="/logo-icon.webp" alt="" width={32} height={32} className="h-8 w-8 shrink-0" />
+        <Link href={home} className="mr-auto flex min-h-11 items-center gap-2 whitespace-nowrap text-lg font-extrabold tracking-wide max-[359px]:text-base">
+          <img src="/logo-icon.webp" alt="" width={32} height={32} className="h-8 w-8 shrink-0 mix-blend-lighten max-[359px]:hidden" />
           {SITE_NAME}
         </Link>
 
@@ -147,7 +149,7 @@ export default function Navbar() {
 
         <div role="group" aria-label={t.nav.switchLabel} className="flex shrink-0 rounded-md border border-control p-0.5 text-xs font-bold">
           {LOCALES.map((l) => {
-            const className = `flex h-9 min-w-10 cursor-pointer items-center justify-center rounded px-2 transition-[color,background-color,scale] active:scale-95 motion-reduce:active:scale-100 ${
+            const className = `flex h-11 min-w-10 cursor-pointer items-center justify-center rounded px-2 transition-[color,background-color,scale] active:scale-95 motion-reduce:active:scale-100 ${
               locale === l ? "bg-foreground text-background" : "text-muted hover:text-foreground"
             }`;
             const other = routeLocale(pathname) ? counterpart(pathname, l) : null;
@@ -188,7 +190,7 @@ export default function Navbar() {
             <li key={l.key} className="border-b border-border last:border-b-0">
               {navLink(
                 l,
-                `flex min-h-12 items-center justify-between text-muted transition-colors active:bg-background focus-visible:outline-offset-[-2px] aria-[current]:font-semibold aria-[current]:text-foreground ${l.key === "aiSecurity" ? "pl-4 text-sm" : ""}`,
+                `flex min-h-12 items-center justify-between text-muted transition-colors active:bg-background focus-visible:outline-offset-[-2px] aria-[current]:font-semibold aria-[current]:text-foreground`,
                 <>
                   {t.nav[l.key]}
                   {current(l.key) && <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent2" />}

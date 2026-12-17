@@ -11,9 +11,9 @@ export default function AiTeaser() {
 
   return (
     <section id="seguridad-ia" aria-labelledby="ai-title" className="container-page scroll-mt-20 pb-20">
-      <div className="card grid gap-8 rounded-lg border border-border bg-well p-6 sm:p-8 lg:grid-cols-[3fr_2fr] lg:gap-12">
+      <div data-reveal="" className="spot grid gap-8 rounded-lg border border-border bg-well p-6 sm:p-8 lg:grid-cols-[3fr_2fr] lg:gap-12">
         <div>
-          <h2 id="ai-title" className="display text-2xl font-bold sm:text-3xl">
+          <h2 id="ai-title" className="display text-3xl font-bold">
             {a.title}
           </h2>
           <p className="mt-4 max-w-prose leading-relaxed text-muted">{a.text}</p>

@@ -5,7 +5,7 @@ import { useLocale } from "@/components/LocaleProvider";
 import { routePath } from "@/lib/routes";
 import { AMAZON_FBA_URL, COMPARINIZADOR_URL, CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
 
-const linkClass = "inline-flex min-h-9 items-center text-sm text-muted transition-[color,translate] duration-150 hover:translate-x-0.5 hover:text-foreground hover:underline underline-offset-4 active:text-accent2 motion-reduce:transition-colors motion-reduce:hover:translate-x-0";
+const linkClass = "inline-flex min-h-11 items-center text-sm text-muted transition-[color,translate] duration-150 hover:translate-x-0.5 hover:text-foreground hover:underline underline-offset-4 active:text-accent2 motion-reduce:transition-colors motion-reduce:hover:translate-x-0";
 
 export default function Footer() {
   const { locale, t } = useLocale();
@@ -51,7 +51,7 @@ export default function Footer() {
         <div className="col-span-2 md:col-span-4 lg:col-span-1">
           <img src="/logo-horizontal.webp" alt="SOLV QUEST" width={160} height={80} loading="lazy" className="h-auto w-36 mix-blend-lighten" />
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">{f.description}</p>
-          <a href={`mailto:${CONTACT_EMAIL}`} className="link mt-2 inline-flex min-h-9 items-center text-sm">
+          <a href={`mailto:${CONTACT_EMAIL}`} className="link mt-2 inline-flex min-h-11 items-center text-sm">
             {CONTACT_EMAIL}
           </a>
         </div>
